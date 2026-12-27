@@ -22,6 +22,7 @@ import {
   notificationPermission,
   requestNotificationPermission,
 } from '../lib/notifications'
+import { readThemePreference, saveThemePreference, type ThemePreference } from '../lib/theme'
 
 type Props = {
   user: UserState
@@ -35,7 +36,13 @@ type Props = {
   onOpenInsights?: () => void
 }
 
-type SectionId = 'bible' | 'reminders' | 'plan' | 'profile' | 'about'
+type SectionId = 'appearance' | 'bible' | 'reminders' | 'plan' | 'profile' | 'about'
+
+const THEME_OPTIONS: { id: ThemePreference; label: string; icon: string; blurb: string }[] = [
+  { id: 'light', label: 'Light', icon: '☀️', blurb: 'Bright pages, dark text.' },
+  { id: 'dark', label: 'Dark', icon: '🌙', blurb: 'Easier on the eyes at night.' },
+  { id: 'system', label: 'Match device', icon: '📱', blurb: 'Follows your phone or computer setting.' },
+]
 
 type SettingsViewProps = Props & {
   /** From Clerk when configured; always false when Clerk is off. */
@@ -84,6 +91,7 @@ export function SettingsView({
   const [open, setOpen] = useState<SectionId>('bible')
   const [editing, setEditing] = useState<CustomPlan | null>(null)
   const [showBuilder, setShowBuilder] = useState(false)
+  const [theme, setTheme] = useState<ThemePreference>(readThemePreference)
   const keyReady = Boolean(esvKey.trim())
   const accountSync = hasClerk && isSignedIn
   const customPlans = user.customPlans ?? []
@@ -274,6 +282,44 @@ export function SettingsView({
       <h2>Settings</h2>
 
       <div className="settings-acc">
+        <button
+          type="button"
+          className={`settings-acc-head ${open === 'appearance' ? 'open' : ''}`}
+          onClick={() => toggle('appearance')}
+        >
+          Appearance
+          <span aria-hidden>{open === 'appearance' ? '−' : '+'}</span>
+        </button>
+        {open === 'appearance' && (
+          <div className="settings-acc-body">
+            <section className="settings-block tight">
+              <h3>Theme</h3>
+              <p className="muted">Saved on this device.</p>
+              <div className="plan-grid theme-grid" role="radiogroup" aria-label="Theme">
+                {THEME_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === opt.id}
+                    className={`plan-card ${theme === opt.id ? 'selected' : ''}`}
+                    onClick={() => {
+                      saveThemePreference(opt.id)
+                      setTheme(opt.id)
+                    }}
+                  >
+                    <span className="plan-vibe" aria-hidden>
+                      {opt.icon}
+                    </span>
+                    <strong>{opt.label}</strong>
+                    <span className="plan-blurb">{opt.blurb}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
         <button
           type="button"
           className={`settings-acc-head ${open === 'bible' ? 'open' : ''}`}

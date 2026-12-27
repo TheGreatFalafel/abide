@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { scrollWindowToTop } from './lib/scroll'
+import { applyTheme, watchSystemTheme } from './lib/theme'
 import { Onboarding } from './components/Onboarding'
 import { Home, type HomeView } from './components/Home'
 import { ReadingSession } from './components/ReadingSession'
@@ -110,6 +111,11 @@ export default function App() {
   useEffect(() => {
     scrollWindowToTop('auto')
   }, [screenScrollKey])
+
+  useEffect(() => {
+    applyTheme()
+    return watchSystemTheme()
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
