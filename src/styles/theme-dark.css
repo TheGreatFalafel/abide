@@ -101,6 +101,10 @@
   background-image: linear-gradient(rgba(12, 20, 18, 0.74), rgba(12, 20, 18, 0.74)), var(--game-bg);
 }
 
+:root[data-theme='dark'] .game-footer {
+  background: linear-gradient(to bottom, transparent, rgba(16, 26, 23, 0.92) 42%);
+}
+
 /* Painted art and photos were made for light pages; soften their glare. */
 :root[data-theme='dark'] img:not(.no-dim) {
   filter: brightness(0.92);
