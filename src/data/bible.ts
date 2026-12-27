@@ -4,6 +4,7 @@ import { buildGatewayStylePlans } from './gatewayPlans'
 import { getSectionBreaks } from '../lib/sectionHeadings'
 import { versesInChapter } from './chapterVerseCounts'
 import { BOOKS, type BibleBook, type PassageRef } from './books'
+import type { TranslationId } from './translations'
 
 export { BOOKS, type BibleBook, type PassageRef }
 
@@ -347,7 +348,19 @@ export function getPlanById(
   return PLANS[0]
 }
 
-export function apiQuery(ref: PassageRef): string {
+/** WEB/KJV versification where it differs from CHAPTER_VERSE_COUNTS (ESV) in one-chapter books. */
+const PUBLIC_DOMAIN_SINGLE_CHAPTER_VERSES: Record<string, number> = { '3john': 14 }
+
+/** Query string for a whole chapter. */
+export function apiQuery(ref: PassageRef, translation: TranslationId = 'web'): string {
+  const book = BOOKS.find((b) => b.id === ref.bookId)
+  // "Jude 1" means Jude verse 1 to the Bible APIs, so one-chapter books need an explicit range.
+  if (book?.chapters === 1) {
+    const last =
+      (translation !== 'esv' ? PUBLIC_DOMAIN_SINGLE_CHAPTER_VERSES[book.id] : undefined) ??
+      versesInChapter(book.id, 1)
+    if (last > 1) return `${ref.bookName} 1:1-${last}`
+  }
   return `${ref.bookName} ${ref.chapter}`
 }
 
