@@ -7,7 +7,7 @@ beforeEach(() => {
     removeItem: vi.fn(),
   })
 })
-import { getCurriculumLesson } from '../../data/curriculum'
+import { getCurriculumLesson, listCurriculumTopics } from '../../data/curriculum'
 import { getLanguageLesson } from '../../data/languages'
 import { createInitialState } from '../types'
 import {
@@ -26,6 +26,26 @@ import {
 } from './index'
 
 describe('bite-sized compilers', () => {
+  it('prefetches the passage of every scripture step in every lesson and difficulty', () => {
+    const key = (p: { bookId: string; chapter: number; verseStart?: number; verseEnd?: number }) =>
+      `${p.bookId}:${p.chapter}:${p.verseStart ?? ''}:${p.verseEnd ?? ''}`
+    const missing: string[] = []
+    for (const topic of listCurriculumTopics()) {
+      for (const lesson of topic.lessons) {
+        for (const difficulty of ['beginner', 'intermediate', 'advanced'] as const) {
+          const bite = compileCurriculumBiteLesson(topic, lesson, { difficulty })
+          const prefetched = new Set((bite.prefetchPassages ?? []).map(key))
+          for (const step of bite.steps) {
+            if (step.passage && !prefetched.has(key(step.passage))) {
+              missing.push(`${lesson.id} (${difficulty}): ${key(step.passage)}`)
+            }
+          }
+        }
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
   it('compiles scripture-inspiration into a full instructional sequence', () => {
     const found = getCurriculumLesson('scripture-inspiration')
     expect(found).toBeTruthy()

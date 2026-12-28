@@ -14,6 +14,7 @@ import {
 } from '../../data/curriculum/difficulty'
 import { assembleCurriculumQuestions } from '../../data/curriculum/quizBank'
 import { formatFurtherStudyItem } from '../../data/curriculum/topics/_helpers'
+import type { PassageRef } from '../../data/books'
 import type { BiteExercise, BiteLesson, BiteStep } from './types'
 import { quizQuestionToMc } from './types'
 
@@ -460,6 +461,22 @@ export function compileCurriculumBiteLesson(
     estimatedMinutes: lesson.estimatedMinutes,
     objectives,
     steps,
-    prefetchPassages: [...lesson.primaryPassages, ...lesson.supportingPassages],
+    prefetchPassages: uniquePassages([
+      // Step order first so the first Scripture card loads soonest.
+      ...steps.flatMap((s) => (s.passage ? [s.passage] : [])),
+      ...lesson.primaryPassages,
+      ...lesson.supportingPassages,
+    ]),
   }
+}
+
+/** scripture_focus blocks may cite a narrower range than primaryPassages; every step must be fetched. */
+function uniquePassages(refs: PassageRef[]): PassageRef[] {
+  const seen = new Set<string>()
+  return refs.filter((p) => {
+    const key = `${p.bookId}:${p.chapter}:${p.verseStart ?? ''}:${p.verseEnd ?? ''}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }

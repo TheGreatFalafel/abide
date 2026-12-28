@@ -1,0 +1,115 @@
+/*
+ * Dark theme. app.css routes its light surfaces, tints and borders through
+ * `var(--token, <light value>)`, so light mode needs no definitions here and
+ * dark mode only has to supply the tokens plus a few accent-on-accent fixes.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink: #e4efeb;
+  --ink-soft: #a9bfb8;
+  --muted: #98aaa4;
+  --paper: #0f1917;
+  --bg: #1d2e2a;
+  --mist: #1d2e2a;
+  --sage: #1a2824;
+  --cream: #221f17;
+  --foam: rgba(23, 35, 31, 0.86);
+
+  /* Bright enough to read as text on dark surfaces; buttons flip to dark text. */
+  --teal: #3fb59a;
+  --teal-deep: #8fdcc6;
+  --on-accent: #062a22;
+  --ember: #ec8b58;
+  --gold: #d9b43a;
+  --honey: #e8b84a;
+  --good: #5cc48a;
+  --danger: #ef8f86;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  --surface: #17231f;
+  --surface-soft: #1a2824;
+  --tint: #1d2e2a;
+  --tint-strong: #243a35;
+  --line: #2b3f3a;
+  --line-strong: #3a554e;
+  --warm-tint: #2b2619;
+  --warm-line: #4d4128;
+  --danger-tint: #35211e;
+  --danger-line: #5e352d;
+  --blue-tint: #1a2734;
+  --blue-line: #2e4559;
+  --purple-tint: #271f34;
+  --highlight: rgba(255, 255, 255, 0.06);
+  --glass-line: rgba(255, 255, 255, 0.07);
+
+  --text-gray: #a3acb9;
+  --text-blue: #9cc7ef;
+  --text-brown: #e3b27a;
+  --text-purple: #c9a6ea;
+  --text-amber: #f0a868;
+  --text-olive: #d8c36a;
+  --text-green: #8fd3b8;
+  --text-slate: #a9bfb8;
+  --text-danger: #ef8f86;
+  --text-good: #6fcf97;
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #18302a 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #2a2416 0%, transparent 50%),
+    linear-gradient(165deg, #121e1b 0%, var(--paper) 45%, #0d1513 100%);
+  background-attachment: fixed;
+}
+
+/* Text sitting on a teal fill. */
+:root[data-theme='dark'] .skip-link,
+:root[data-theme='dark'] .btn.primary,
+:root[data-theme='dark'] .level-badge,
+:root[data-theme='dark'] .node.current,
+:root[data-theme='dark'] .bank-chip.active,
+:root[data-theme='dark'] .book-chip.selected,
+:root[data-theme='dark'] .chapter-chip.selected,
+:root[data-theme='dark'] .verse-mem:hover sup,
+:root[data-theme='dark'] .btn.grade.good {
+  color: var(--on-accent);
+}
+
+:root[data-theme='dark'] .btn.primary {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='dark'] .btn.primary:hover:not(:disabled) {
+  background: #5cc9ad;
+}
+
+:root[data-theme='dark'] .btn.primary:disabled {
+  opacity: 1;
+  background: #22403a;
+  color: #8fb3a9;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .sync-toast {
+  background: #0b3a30;
+  color: #e4efeb;
+}
+
+/* Game backdrops are bright parchment paintings; keep them visible but dimmed. */
+:root[data-theme='dark'] .game-session::before {
+  background-image: linear-gradient(rgba(12, 20, 18, 0.74), rgba(12, 20, 18, 0.74)), var(--game-bg);
+}
+
+:root[data-theme='dark'] .game-footer {
+  background: linear-gradient(to bottom, transparent, rgba(16, 26, 23, 0.92) 42%);
+}
+
+/* Painted art and photos were made for light pages; soften their glare. */
+:root[data-theme='dark'] img:not(.no-dim) {
+  filter: brightness(0.92);
+}
+
+:root[data-theme='dark'] ::placeholder {
+  color: #7f958e;
+}

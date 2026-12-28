@@ -180,41 +180,31 @@ export function BiteSizedLessonSession({
 
     void (async () => {
       const refs = lesson.prefetchPassages ?? []
-      const results = await Promise.all(
+      // Requests are paced to stay under the Bible API rate limit, so show each
+      // passage as it lands instead of waiting for the slowest one.
+      await Promise.all(
         refs.map(async (p) => {
           const key = passageKey(p)
+          let content: PassageContent | null = null
+          let error: string | undefined
           try {
-            const content = await fetchPassage(p, {
+            content = await fetchPassage(p, {
               translation: user.translationId,
               esvApiKey: user.esvApiKey,
             })
             if (!content.verses?.length) {
-              return {
-                key,
-                content: null as PassageContent | null,
-                error: `No verses returned for ${p.bookName} ${p.chapter}`,
-              }
+              content = null
+              error = `No verses returned for ${p.bookName} ${p.chapter}`
             }
-            return { key, content }
           } catch (err) {
-            return {
-              key,
-              content: null as PassageContent | null,
-              error: err instanceof Error ? err.message : 'Could not load Scripture',
-            }
+            error = err instanceof Error ? err.message : 'Could not load Scripture'
           }
+          if (cancelled) return
+          setPassages((prev) => ({ ...prev, [key]: content }))
+          if (error) setPassageErrors((prev) => ({ ...prev, [key]: error }))
         }),
       )
-      if (cancelled) return
-      const map: Record<string, PassageContent | null> = {}
-      const errors: Record<string, string> = {}
-      for (const r of results) {
-        map[r.key] = r.content
-        if (!r.content && 'error' in r && r.error) errors[r.key] = r.error
-      }
-      setPassages(map)
-      setPassageErrors(errors)
-      setLoadingPassages(false)
+      if (!cancelled) setLoadingPassages(false)
     })()
 
     return () => {
@@ -307,7 +297,7 @@ export function BiteSizedLessonSession({
     if (step.kind === 'scripture' && step.passage) {
       const key = passageKey(step.passage)
       const content = passages[key]
-      if (loadingPassages && content == null) return false
+      if (loadingPassages && content == null && !passageErrors[key]) return false
       // Allow continue if loaded OR after error with retry available (learner may proceed on note-only).
       return true
     }
@@ -401,7 +391,7 @@ export function BiteSizedLessonSession({
               const key = passageKey(step.passage)
               const content = passages[key]
               const stepError = passageErrors[key]
-              if (loadingPassages && !content) {
+              if (loadingPassages && !content && !stepError) {
                 return <p className="muted">Loading Scripture…</p>
               }
               if (content?.verses?.length) {

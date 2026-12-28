@@ -64,6 +64,13 @@ export async function POST(req: Request) {
   if (res.status === 401 || res.status === 403) {
     return NextResponse.json({ error: 'ESV API key was rejected' }, { status: 403 })
   }
+  if (res.status === 429) {
+    const retryAfter = res.headers.get('retry-after')
+    return NextResponse.json(
+      { error: 'ESV rate limit reached — try again shortly' },
+      { status: 429, headers: retryAfter ? { 'Retry-After': retryAfter } : undefined },
+    )
+  }
   if (!res.ok) {
     return NextResponse.json(
       { error: `ESV request failed (${res.status})` },

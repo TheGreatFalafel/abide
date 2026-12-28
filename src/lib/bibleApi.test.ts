@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { clearPassageCache, fetchQuery, parseEsvPassage } from './bibleApi'
+import { apiQuery } from '../data/bible'
+import { clearPassageCache, fetchPassage, fetchQuery, parseEsvPassage } from './bibleApi'
+import { readStoredPassage } from './passageStore'
 
 vi.mock('./passageStore', () => ({
   readStoredPassage: vi.fn(async () => undefined),
@@ -43,6 +45,43 @@ and on his law he meditates day and night.
       'Blessed is the man',
       'but his delight is in the law of the LORD, and on his law he meditates day and night.',
     ])
+  })
+})
+
+describe('apiQuery', () => {
+  it('requests an explicit verse range for one-chapter books', () => {
+    expect(apiQuery({ bookId: 'john', bookName: 'John', chapter: 3 })).toBe('John 3')
+    expect(apiQuery({ bookId: 'jude', bookName: 'Jude', chapter: 1 })).toBe('Jude 1:1-25')
+    expect(apiQuery({ bookId: '3john', bookName: '3 John', chapter: 1 }, 'kjv')).toBe('3 John 1:1-14')
+    expect(apiQuery({ bookId: '3john', bookName: '3 John', chapter: 1 }, 'esv')).toBe('3 John 1:1-15')
+  })
+})
+
+describe('fetchPassage', () => {
+  afterEach(() => {
+    clearPassageCache()
+    vi.unstubAllGlobals()
+  })
+
+  it('slices a verse range out of a one-chapter book', async () => {
+    const fetchMock = vi.fn(async (_url: string) =>
+      new Response(
+        JSON.stringify({
+          reference: 'Jude 1:1-25',
+          verses: Array.from({ length: 25 }, (_, i) => ({ verse: i + 1, text: `v${i + 1}` })),
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const content = await fetchPassage(
+      { bookId: 'jude', bookName: 'Jude', chapter: 1, verseStart: 3, verseEnd: 4 },
+      { translation: 'web' },
+    )
+    expect(fetchMock.mock.calls[0]?.[0]).toContain(encodeURIComponent('Jude 1:1-25'))
+    expect(content.verses.map((v) => v.text)).toEqual(['v3', 'v4'])
+    expect(content.reference).toBe('Jude 1:3–4')
   })
 })
 
@@ -90,6 +129,40 @@ describe('fetchQuery', () => {
     const cached = await fetchQuery('John 3', { translation: 'web' })
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(cached.verses[0]?.number).toBe(16)
+  })
+
+  it('retries when bible-api.com answers 429 Too Many Requests', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'Retry-After': '0' } }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ reference: 'Romans 8', verses: [{ verse: 1, text: 'no condemnation' }] }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+      )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const content = await fetchQuery('Romans 8', { translation: 'web' })
+    expect(content.verses[0]?.text).toBe('no condemnation')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('uses the on-device copy without hitting the network', async () => {
+    vi.mocked(readStoredPassage).mockResolvedValueOnce({
+      reference: 'Psalm 23',
+      translation: 'WEB',
+      translationId: 'web',
+      verses: [{ number: 1, text: 'The LORD is my shepherd' }],
+    })
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    vi.stubGlobal('navigator', { onLine: true })
+
+    const content = await fetchQuery('Psalm 23', { translation: 'web' })
+    expect(content.verses[0]?.text).toMatch(/shepherd/)
+    expect(content.fromOfflineCache).toBeUndefined()
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it('surfaces a clear error when the network fails with no offline copy', async () => {

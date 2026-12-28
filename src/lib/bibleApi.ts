@@ -2,6 +2,7 @@ import type { PassageRef } from '../data/bible'
 import { apiQuery, verseQuery } from '../data/bible'
 import type { TranslationId } from '../data/translations'
 import { clearStoredPassages, readStoredPassage, writeStoredPassage } from './passageStore'
+import { createPacer, pacedFetch } from './requestPacer'
 import { applySectionHeadings } from './sectionHeadings'
 
 export type Verse = {
@@ -42,6 +43,14 @@ type EsvResponse = {
 const cache = new Map<string, PassageContent>()
 /** Deduplicate concurrent identical fetches (prevents race thrash / double network). */
 const inflight = new Map<string, Promise<PassageContent>>()
+
+/** bible-api.com allows ~15 requests per 30s per IP; a lesson can ask for 10 chapters at once. */
+const bibleApiPacer = createPacer({ maxPerWindow: 12, windowMs: 30_000, maxConcurrent: 3 })
+/** Crossway allows 60 requests per minute per key. */
+const esvPacer = createPacer({ maxPerWindow: 50, windowMs: 60_000, maxConcurrent: 4 })
+
+const BUSY_MESSAGE =
+  'The Bible service is busy right now (too many requests). Wait a few seconds, then tap Retry.'
 
 export function clearPassageCache(): void {
   cache.clear()
@@ -132,7 +141,7 @@ function canUseEsvProxy(): boolean {
 }
 
 async function fetchEsvViaProxy(query: string, apiKey: string): Promise<PassageContent> {
-  const res = await fetch('/api/bible/esv', {
+  const res = await pacedFetch(esvPacer, '/api/bible/esv', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -143,6 +152,7 @@ async function fetchEsvViaProxy(query: string, apiKey: string): Promise<PassageC
   if (res.status === 401 || res.status === 403) {
     throw new Error('ESV API key was rejected. Re-paste it in Settings (no extra spaces).')
   }
+  if (res.status === 429) throw new Error(BUSY_MESSAGE)
   if (!res.ok) {
     let message = `Could not load ESV passage (${res.status})`
     try {
@@ -178,7 +188,7 @@ async function fetchEsvDirect(query: string, apiKey: string): Promise<PassageCon
 
   let res: Response
   try {
-    res = await fetch(`https://api.esv.org/v3/passage/text/?${params.toString()}`, {
+    res = await pacedFetch(esvPacer, `https://api.esv.org/v3/passage/text/?${params.toString()}`, {
       headers: {
         Authorization: `Token ${apiKey}`,
         Accept: 'application/json',
@@ -193,6 +203,7 @@ async function fetchEsvDirect(query: string, apiKey: string): Promise<PassageCon
   if (res.status === 401 || res.status === 403) {
     throw new Error('ESV API key was rejected. Re-paste it in Settings (no extra spaces).')
   }
+  if (res.status === 429) throw new Error(BUSY_MESSAGE)
   if (!res.ok) {
     throw new Error(`Could not load ESV passage (${res.status})`)
   }
@@ -222,8 +233,12 @@ async function fetchBibleApi(
   translation: 'web' | 'kjv',
 ): Promise<PassageContent> {
   const q = encodeURIComponent(query)
-  const res = await fetch(`https://bible-api.com/${q}?translation=${translation}`)
-  if (!res.ok) throw new Error(`Could not load ${query}`)
+  const res = await pacedFetch(
+    bibleApiPacer,
+    `https://bible-api.com/${q}?translation=${translation}`,
+  )
+  if (res.status === 429) throw new Error(BUSY_MESSAGE)
+  if (!res.ok) throw new Error(`Could not load ${query} (${res.status})`)
   const data = (await res.json()) as BibleApiResponse
   if (data.error || !data.verses?.length) {
     throw new Error(data.error || 'Passage not found')
@@ -296,8 +311,10 @@ export async function fetchPassage(
   ref: PassageRef,
   opts: FetchOptions,
 ): Promise<PassageContent> {
-  const query = apiQuery(ref)
-  const raw = await fetchQuery(query, opts)
+  const chapterLabel = `${ref.bookName} ${ref.chapter}`
+  const query = apiQuery(ref, opts.translation)
+  let raw = await fetchQuery(query, opts)
+  if (query !== chapterLabel) raw = { ...raw, reference: chapterLabel }
   const content = withStandardHeadings(ref.bookName, ref.chapter, raw)
 
   if (ref.verseStart != null || ref.verseEnd != null || ref.heading) {
@@ -336,11 +353,7 @@ export async function fetchVerseRange(
   return fetchQuery(query, opts)
 }
 
-async function fetchQueryNetwork(
-  query: string,
-  opts: FetchOptions,
-  stored: PassageContent | undefined,
-): Promise<PassageContent> {
+async function fetchQueryNetwork(query: string, opts: FetchOptions): Promise<PassageContent> {
   const key = cacheKey(opts.translation, query)
   try {
     let content: PassageContent
@@ -359,9 +372,6 @@ async function fetchQueryNetwork(
     void writeStoredPassage(key, content)
     return content
   } catch (err) {
-    if (stored) {
-      return { ...stored, fromOfflineCache: true }
-    }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error(
         'You are offline and this passage is not saved on this device yet. Open it once while online to read offline later.',
@@ -384,14 +394,15 @@ export async function fetchQuery(
 
   const work = (async () => {
     const stored = await readStoredPassage(key)
-    if (stored) {
+    // Scripture text does not change, so a saved copy saves a rate-limited request.
+    if (stored?.verses?.length) {
       cache.set(key, stored)
-      // Prefer network refresh when online; fall through on failure
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         return { ...stored, fromOfflineCache: true }
       }
+      return stored
     }
-    return fetchQueryNetwork(query, opts, stored ?? undefined)
+    return fetchQueryNetwork(query, opts)
   })()
 
   inflight.set(key, work)
