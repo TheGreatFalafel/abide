@@ -73,8 +73,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Scripture calls believers strangers and exiles who seek a better country (Hebrews 11) and finds refuge in God when nations rage (Psalm 46).',
           interpretation:
             'Augustine’s two cities is a theological reading of history under providence, not a call to abandon civic life. The church’s hope is not Rome’s permanence.',
-          disagreement:
-            'Later readers debate how closely church and empire should be tied; Abide teaches pilgrim hope without denying civil responsibility.',
         },
       ],
       questions: five('med1', [
@@ -143,8 +141,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Scripture calls for devotion, mutual teaching, and doing all in Christ’s name (Colossians 3), while warning against forbidding marriage and foods as if holiness were mere abstinence (1 Timothy 4).',
           interpretation:
             'Monastic discipline can serve Scripture meditation and charity, but holiness is not identical with withdrawal, and vows must not replace the gospel.',
-          disagreement:
-            'Traditions differ on monastic vows; Reformed churches generally do not require them while still valuing ordered devotion.',
         },
       ],
       questions: five('med2', [
@@ -285,8 +281,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Believers renew their minds (Romans 12) and are warned not to be taken captive by empty philosophy not according to Christ (Colossians 2).',
           interpretation:
             'Reason is a gift under Scripture, not a rival authority. Scholastic clarity helps; speculation that overrides the text harms.',
-          disagreement:
-            'Christians differ on how far natural theology can go; TMS teaches Scripture as the only infallible rule.',
         },
       ],
       questions: five('med4', [
@@ -356,8 +350,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'God’s word is a lamp (Psalm 119:105); Scripture equips for every good work (2 Timothy 3:16-17); Bereans examine the Scriptures (Acts 17).',
           interpretation:
             'Pre-Reformation calls for the Bible’s supremacy anticipate sola Scriptura, even when their systems were incomplete.',
-          disagreement:
-            'Historians debate continuity between Wycliffe/Hus and Luther; Abide notes preparation without forcing identical theology.',
         },
       ],
       questions: five('med5', [

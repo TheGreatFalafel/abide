@@ -65,6 +65,47 @@ describe('bite-sized compilers', () => {
     expect(practice.every((s) => s.exercise?.kind === 'mc' || s.exercise?.kind === 'true_false')).toBe(
       true,
     )
+    expect(bite.steps.some((s) => s.kind === 'reading' && Boolean(s.primarySource?.excerpt))).toBe(
+      true,
+    )
+    expect(bite.steps.some((s) => s.disagreement)).toBe(false)
+  })
+
+  it('keeps disagreement notes only for substantial Christian differences', () => {
+    const election = getCurriculumLesson('salvation-election-calling')
+    const gospel = getCurriculumLesson('gospel-god-creation-fall')
+    expect(election && gospel).toBeTruthy()
+    const electionBite = compileCurriculumBiteLesson(election!.topic, election!.lesson)
+    const gospelBite = compileCurriculumBiteLesson(gospel!.topic, gospel!.lesson)
+    expect(electionBite.steps.some((s) => Boolean(s.disagreement))).toBe(true)
+    expect(gospelBite.steps.some((s) => Boolean(s.disagreement))).toBe(false)
+  })
+
+  it('gives every church-history lesson a readable source excerpt', () => {
+    const missing: string[] = []
+    for (const topic of listCurriculumTopics()) {
+      if (topic.domain !== 'church-history') continue
+      for (const lesson of topic.lessons) {
+        const bite = compileCurriculumBiteLesson(topic, lesson)
+        const readings = bite.steps.filter((s) => s.kind === 'reading')
+        const readable =
+          readings.length > 0 &&
+          readings.every((s) => Boolean(s.primarySource?.excerpt?.trim()) && !/^summary\b/i.test(s.primarySource?.excerpt ?? ''))
+        if (!readable) missing.push(lesson.id)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
+  it('varies opening steps across lessons', () => {
+    const openings = new Set<string>()
+    for (const topic of listCurriculumTopics()) {
+      for (const lesson of topic.lessons) {
+        const bite = compileCurriculumBiteLesson(topic, lesson)
+        openings.add(bite.steps[1]?.kind ?? '')
+      }
+    }
+    expect(openings.size).toBeGreaterThan(1)
   })
 
   it('compiles greek-alphabet with capped alphabet rounds', () => {

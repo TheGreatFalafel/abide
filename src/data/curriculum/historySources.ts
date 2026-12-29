@@ -52,8 +52,8 @@ export const PRIMARY_1_CLEMENT = {
   work: '1 Clement (Letter to the Corinthians)',
   approxDate: 'c. 95–97 AD',
   rightsNote:
-    'Public-domain English translations include those in the Ante-Nicene Fathers series and Lightfoot’s editions. Prefer brief verified excerpts; do not paste modern copyrighted translations.',
-  reference: 'ANF vol. 1; Lightfoot, The Apostolic Fathers (PD scans widely available).',
+    'The Roberts and Donaldson English translation (1870) is public domain. Open the full letter for the rest of the correspondence.',
+  reference: 'Ante-Nicene Christian Library, vol. 1; Project Gutenberg eBook 77576.',
 }
 
 /** Athanasius — On the Incarnation PD translations exist (e.g., older NPNF). */
@@ -62,6 +62,6 @@ export const PRIMARY_ATHANASIUS_INCARNATION = {
   work: 'On the Incarnation',
   approxDate: 'c. 318–335 AD (exact dating debated)',
   rightsNote:
-    'Older English translations in NPNF are public domain. Modern translations (e.g., Crestwood/SVS) remain under copyright — do not reproduce those editions.',
-  reference: 'NPNF second series, vol. 4 (public domain).',
+    'A. Robertson’s NPNF translation is public domain. Open the full treatise for the surrounding argument.',
+  reference: 'Nicene and Post-Nicene Fathers, second series, vol. 4.',
 }

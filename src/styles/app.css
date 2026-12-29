@@ -4516,9 +4516,31 @@ a.btn {
 }
 
 .bite-source-excerpt p {
-  margin: 0;
+  margin: 0 0 0.7rem;
   font-style: italic;
   line-height: 1.55;
+}
+
+.bite-source-excerpt p:last-child {
+  margin-bottom: 0;
+}
+
+.bite-present-scene .bite-body {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  border-left: 3px solid var(--gold, #c4a35a);
+}
+
+.bite-present-callout .bite-body {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: var(--tint, #eef5f2);
+  border: 1px solid var(--line, #d5e5df);
+}
+
+.bite-present-quote .bite-body {
+  font-style: italic;
 }
 
 /* —— Conversation practice —— */

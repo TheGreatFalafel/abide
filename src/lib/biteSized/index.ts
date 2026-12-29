@@ -5,6 +5,7 @@ export type {
   BiteExercise,
   BiteLesson,
   BiteLessonDraft,
+  BitePresentation,
   BiteStep,
   BiteStepKind,
   BiteSubject,

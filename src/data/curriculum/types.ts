@@ -117,6 +117,8 @@ export type ContentPrimarySource = {
   rightsNote: string
   /** Where a learner can find a reliable full text */
   reference?: string
+  /** Public-domain full text the learner can open and read */
+  fullTextUrl?: string
 }
 
 export type ContentBlock =

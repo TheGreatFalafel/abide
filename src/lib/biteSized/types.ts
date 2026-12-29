@@ -11,6 +11,10 @@ export type BiteStepKind =
   | 'application'
   | 'deeper'
   | 'review'
+  | 'reading'
+
+/** Visual treatment so lessons do not all render as the same card. */
+export type BitePresentation = 'plain' | 'scene' | 'callout' | 'quote'
 
 export type BiteMcExercise = {
   kind: 'mc'
@@ -103,6 +107,7 @@ export type BiteStep = {
   title: string
   /** Short learner-facing body (markdown-ish plain text) */
   body?: string
+  presentation?: BitePresentation
   /** Concept term callout */
   term?: string
   /** Scripture to load for this step */
@@ -136,6 +141,7 @@ export type BiteStep = {
     significance: string
     rightsNote: string
     reference?: string
+    fullTextUrl?: string
   }
   /** Optional distinction panel labels (history vs theology) */
   distinctionLabels?: {

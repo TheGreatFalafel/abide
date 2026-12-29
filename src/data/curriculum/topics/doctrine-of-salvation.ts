@@ -699,8 +699,6 @@ export const DOCTRINE_OF_SALVATION: CurriculumTopic = {
             'Galatians 4:4–7 moves directly from Christ’s redemptive work to receiving "the Spirit of his Son" and the status of "son" and "heir." 1 John 3:1–2 marvels that believers are actually called children of God, with future transformation still to come.',
           interpretation:
             'Reformed theology treats adoption as a distinct benefit of salvation, received together with justification through union with Christ, but answering a different question: justification addresses legal guilt, while adoption addresses relational belonging and inheritance. Holding both together prevents either a cold, merely legal view of salvation or a vague, merely emotional one.',
-          disagreement:
-            'Not every theological tradition gives adoption separate, extended treatment; some fold its themes into justification or into the broader category of union with Christ without treating it as its own distinct locus. This curriculum, following common Reformed systematic treatments, gives adoption its own lesson because of how directly Scripture ties believers’ identity and confidence in prayer to this specific image, while recognizing other faithful teachers organize the same material differently.',
         },
         {
           kind: 'scripture_focus',

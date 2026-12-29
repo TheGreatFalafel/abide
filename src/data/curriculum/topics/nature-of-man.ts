@@ -385,7 +385,7 @@ export const NATURE_OF_MAN: CurriculumTopic = {
           interpretation:
             'The app teaches young-earth, six literal 24-hour days and the special creation of Adam and Eve as the seminary’s position.',
           disagreement:
-            'Day-age, gap, framework, and analogical views are held by some who affirm Scripture; the seminary rejects them. Theistic evolution conflicts with TMS on Adam. Naturalistic evolution denies God as Creator.',
+            'Christians who confess Scripture still differ on the days of creation — including day-age, framework, and young-earth readings — and on whether Adam is a historical first man. This curriculum teaches a historical Adam and a plain reading of Genesis.',
         },
         {
           kind: 'concept',
@@ -496,8 +496,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Genesis states that God created mankind in His image and likeness, male and female, with a mandate over the earth; after the flood, murder is forbidden because man is made in God’s image.',
           interpretation:
             'This curriculum teaches a holistic Reformed view: the image involves knowledge, righteousness, holiness, relationship, and stewardly rule — marred by sin but not erased. Dignity is creaturely, not deity.',
-          disagreement:
-            'Christians debate whether the image is primarily structural, functional, or relational. Some traditions historically split “image” from “likeness.” Those alternatives are described, not taught as the app’s position.',
         },
         {
           kind: 'concept',
@@ -594,8 +592,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Genesis presents an embodied creature living by God’s breath. Jesus distinguishes body and soul; Paul speaks of being away from the body and at home with the Lord; resurrection hope is bodily.',
           interpretation:
             'This curriculum teaches dichotomy: unified persons with material and immaterial aspects; conscious intermediate state for believers; final hope of resurrection — not soul sleep, materialism, or body-despising dualism.',
-          disagreement:
-            'Some Christians teach trichotomy or soul sleep; materialists deny the soul. Those views are noted and answered from Scripture, not caricatured.',
         },
         {
           kind: 'concept',
@@ -670,8 +666,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Scripture speaks of body and soul/spirit, sometimes listing spirit, soul, and body, and calls for loving God with heart, soul, and mind.',
           interpretation:
             'This curriculum prefers dichotomy as the cleaner biblical pattern while insisting on the unity of the person and the full humanity of Christ. Trichotomy is described fairly; Apollinarian misuse is rejected.',
-          disagreement:
-            'Faithful teachers differ on dichotomy vs trichotomy. The dividing line of orthodoxy is the full incarnation and the goodness of embodied life under God.',
         },
         {
           kind: 'concept',
@@ -761,8 +755,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Scripture commands humanity to fill and steward the earth, to glorify God in all things, and teaches that conscience and creation leave people accountable to God.',
           interpretation:
             'Purpose is God-centered: glory and enjoyment of God, stewardship, and moral responsibility. Conscience convicts; it does not justify.',
-          disagreement:
-            'Some treat dominion as exploitation or deny natural-law accountability. Libertarian accounts of free will differ from Reformed compatibilism; alternatives are described, not taught as the app’s position.',
         },
       ],
       questions: L4,

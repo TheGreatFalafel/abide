@@ -54,6 +54,8 @@ function stepKindLabel(kind: BiteStep['kind']): string {
       return 'Deeper study'
     case 'review':
       return 'Review'
+    case 'reading':
+      return 'Read the source'
     default:
       return 'Step'
   }
@@ -345,7 +347,10 @@ export function BiteSizedLessonSession({
         </div>
       </header>
 
-      <div className="bite-step enter" key={step.id}>
+      <div
+        className={`bite-step enter bite-present-${step.presentation ?? 'plain'}`}
+        key={step.id}
+      >
         <p className="eyebrow">{stepKindLabel(step.kind)}</p>
         <h2>{step.title}</h2>
 
@@ -354,7 +359,7 @@ export function BiteSizedLessonSession({
             <h3>{step.term}</h3>
             {step.body ? <p>{step.body}</p> : null}
           </section>
-        ) : step.body && step.kind !== 'practice' ? (
+        ) : step.body && step.kind !== 'practice' && step.kind !== 'reading' ? (
           <p className="bite-body">{step.body}</p>
         ) : null}
 
@@ -454,7 +459,7 @@ export function BiteSizedLessonSession({
               </p>
             ) : null}
             {step.disagreement ? (
-              <p className="muted">
+              <p>
                 <strong>
                   {step.distinctionLabels?.disagreement ?? 'Where Christians differ:'}
                 </strong>{' '}
@@ -475,24 +480,31 @@ export function BiteSizedLessonSession({
             <p>{step.primarySource.context}</p>
             {step.primarySource.excerpt ? (
               <blockquote className="bite-source-excerpt">
-                <p>{step.primarySource.excerpt}</p>
+                {step.primarySource.excerpt.split(/\n\n+/).map((para) => (
+                  <p key={para.slice(0, 48)}>{para}</p>
+                ))}
               </blockquote>
             ) : (
               <p className="muted">
-                Summary only — no fabricated quotation. See the reference below for a full text.
+                The lesson summarizes this source. Open the full text below when a public-domain edition is linked.
               </p>
             )}
             <p>
-              <strong>Significance:</strong> {step.primarySource.significance}
+              <strong>Why it matters:</strong> {step.primarySource.significance}
             </p>
-            {step.primarySource.reference ? (
-              <p className="muted tiny">
-                <strong>Find it:</strong> {step.primarySource.reference}
+            {step.primarySource.fullTextUrl ? (
+              <p>
+                <a href={step.primarySource.fullTextUrl} target="_blank" rel="noopener noreferrer">
+                  Read the full text
+                </a>
               </p>
             ) : null}
-            <p className="muted tiny">
-              <strong>Rights:</strong> {step.primarySource.rightsNote}
-            </p>
+            {step.primarySource.reference ? (
+              <p className="muted tiny">
+                <strong>Edition:</strong> {step.primarySource.reference}
+              </p>
+            ) : null}
+            <p className="muted tiny">{step.primarySource.rightsNote}</p>
           </section>
         ) : null}
 

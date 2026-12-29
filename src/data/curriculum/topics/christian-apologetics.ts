@@ -113,8 +113,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'Scripture assumes God’s reality, appeals to creation (Psalm 19; Romans 1; Acts 17), and centers saving knowledge in Christ.',
           interpretation:
             'Reformed evangelicals affirm general revelation and the usefulness of arguments, while insisting special revelation and the Spirit are necessary for saving faith.',
-          disagreement:
-            'Some evidentialists treat arguments as nearly decisive; some fideists refuse all arguments. Fair atheists may accept fine-tuning data yet deny a Designer. Do not caricature either.',
         },
         {
           kind: 'attribution',
@@ -236,8 +234,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'Scripture presents itself as God’s Word and as history involving real people and events; copyists preserved and sometimes introduced variants.',
           interpretation:
             'Reformed evangelicals affirm inspiration and inerrancy of the original text, and the practical reliability of the received Scriptures for faith and life, while welcoming careful textual work.',
-          disagreement:
-            'Critics may treat variants as fatal; some believers deny any difficult variants. Represent manuscript reality accurately before theological evaluation.',
         },
         {
           kind: 'attribution',
@@ -351,8 +347,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'The NT proclaims Jesus’ bodily resurrection as God’s vindication and the ground of salvation hope.',
           interpretation:
             'Reformed evangelicals confess the bodily resurrection as historical and salvific, using historical reasoning as a servant of the Word.',
-          disagreement:
-            'Liberal theologies may spiritualize resurrection; skeptics may grant Jesus’ death yet deny appearances. Represent those views before answering.',
         },
       ],
       interactiveExercises: [
@@ -461,8 +455,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'Job, Habakkuk, Psalms, and Romans show lament under God’s sovereignty; the cross shows God entering suffering; final judgment promises justice.',
           interpretation:
             'Reformed answers include providence, fall, cross, and hope — offered with humility. God’s goodness is not proven by our ability to explain every case.',
-          disagreement:
-            'Some atheists treat evil as decisive disproof; some theists offer brittle answers. Represent the strongest form of the objection.',
         },
       ],
       interactiveExercises: [
@@ -713,8 +705,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'Genesis grounds human dignity in the image of God; the prophets and Jesus demand justice and mercy; Paul speaks of conscience and universal accountability.',
           interpretation:
             'Reformed ethics roots obligation in God’s character and revealed will, with natural law themes, while insisting salvation is by grace through faith.',
-          disagreement:
-            'Utilitarians, Kantians, and evolutionary ethicists disagree among themselves. Represent the actual view on the table.',
         },
       ],
       interactiveExercises: [
@@ -936,8 +926,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'Jesus condemns hypocrisy; Psalms lament unanswered distress; Deuteronomy frames conquest as judgment, not Israel’s racial superiority.',
           interpretation:
             'Reformed apologetics confesses God’s justice and mercy, the church’s sins, and Christ’s cross as the deepest answer to violence and guilt — without pretending every text is easy.',
-          disagreement:
-            'Critics may treat OT herem texts as decisive moral defeaters; some Christians over-allegorize. Engage the text and the moral intuition honestly.',
         },
         {
           kind: 'attribution',

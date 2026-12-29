@@ -78,6 +78,8 @@ function validateBlock(block: ContentBlock, path: string): string[] {
         errors.push(`${path}: primary_source significance required`)
       if (!isNonEmptyString(block.rightsNote))
         errors.push(`${path}: primary_source rightsNote required`)
+      if (block.fullTextUrl != null && !/^https:\/\//.test(block.fullTextUrl))
+        errors.push(`${path}: primary_source fullTextUrl must be https`)
       break
     default:
       errors.push(`${path}: unknown content block kind`)

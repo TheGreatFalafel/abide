@@ -484,8 +484,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Acts narrates Pentecost, persecution scattering witness, and the gospel advancing to the nations under Christ\'s commission; Galatians 4:4–5 anchors the mission in God\'s timing.',
           interpretation:
             'Reformed evangelicals read Acts as trustworthy history and theology: Christ builds His church by Word and Spirit. Later polity developments are measured by apostolic Scripture.',
-          disagreement:
-            'Roman Catholic and Eastern Orthodox traditions emphasize episcopal succession and sacred tradition alongside Scripture. Some critical scholars treat Acts as idealized; this curriculum affirms Luke\'s reliability while noting historical debate on details.',
         },
         {
           kind: 'teaching',
@@ -573,8 +571,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Matthew 5:10–12, John 15:18–21, and Revelation 2:10 promise opposition and call for endurance; Acts 8:1–4 links scattering with wider preaching.',
           interpretation:
             'Reformed reading expects hostility where Christ is Lord, but not every political difficulty equals persecution for righteousness.',
-          disagreement:
-            'Some traditions emphasize martyr cults and relics heavily; secular historians stress social networks in expansion. Both can inform, but neither replaces theological confession of the Spirit\'s work.',
         },
         {
           kind: 'attribution',
@@ -669,8 +665,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Jude 3 and 2 Timothy 1:13–14 call the church to guard the delivered faith; Hebrews 13:7 honors past leaders.',
           interpretation:
             'Reformed evangelicals read these fathers gratefully and critically — subordinate to Scripture, attentive where practice develops beyond the New Testament pattern.',
-          disagreement:
-            'Catholic and Orthodox accounts weigh tradition more heavily; some Protestants ignore fathers entirely. This curriculum avoids both extremes.',
         },
         {
           kind: 'attribution',
@@ -763,8 +757,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'The New Testament contains hymnic and confessional material (Phil 2:5–11; 1 Tim 3:16) and commands to guard sound teaching.',
           interpretation:
             'Reformed evangelicalism welcomes creeds as ministerial summaries faithful to Scripture — not magisterial beside the Word.',
-          disagreement:
-            'Some free-church groups avoid all creeds; some catholic traditions treat creed and magisterium as co-authoritative. This curriculum holds creeds accountable to Scripture.',
         },
         {
           kind: 'attribution',
@@ -862,8 +854,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'John 1:1–3 and Colossians 1:15–17 present the Son as eternal agent of creation and fully divine; Hebrews 1 contrasts Son with angels.',
           interpretation:
             'Reformed evangelicals affirm Nicene language as faithful conceptual summary of biblical teaching, not a replacement for Scripture.',
-          disagreement:
-            'Arians and modern subordinationist groups deny full deity. Legends that Constantine invented Christ\'s divinity ignore pre-Nicene worship of Jesus and the biblical text itself.',
         },
         {
           kind: 'attribution',

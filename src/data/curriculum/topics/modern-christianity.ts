@@ -74,8 +74,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
             'Jesus teaches new birth by the Spirit (John 3); Pentecost hearers are cut to the heart and devote themselves to apostolic teaching (Acts 2).',
           interpretation:
             'True revival joins Spirit-wrought conversion with Scripture and the church’s ordinary means of grace.',
-          disagreement:
-            'Historians debate Awakening excesses; describe fruit and folly without cynicism or naivete.',
         },
       ],
       questions: five('mod1', [
@@ -114,8 +112,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
             'Christ commands disciple-making of the nations (Matthew 28); faith comes by hearing the word of Christ (Romans 10).',
           interpretation:
             'Mission is obedience to Christ, not Western cultural export as such — the gospel creates indigenous churches under Scripture.',
-          disagreement:
-            'Methods and colonial entanglements are debated; do not deny either gospel fruit or real harms.',
         },
       ],
       questions: five('mod2', [
@@ -155,8 +151,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
             'Contend for the faith once for all delivered (Jude 3); preach the word; people will turn from sound teaching (2 Timothy 4).',
           interpretation:
             'Pastors must guard doctrine and keep evangelistic warmth together.',
-          disagreement:
-            'Contemporaries disputed Spurgeon’s severity; Abide affirms his gospel concern without treating every judgment as infallible.',
         },
       ],
       questions: five('mod3', [
@@ -237,8 +231,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
             'A multitude from every nation worships (Revelation 7); Jew and Gentile are one new humanity in Christ (Ephesians 2).',
           interpretation:
             'The church’s catholicity is gospel-created, not Western cultural uniformity.',
-          disagreement:
-            'Strategies for partnership differ; unity in the apostolic gospel remains non-negotiable.',
         },
       ],
       questions: five('mod5', [
