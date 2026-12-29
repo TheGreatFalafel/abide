@@ -208,7 +208,7 @@ export function BiteExercisePanel({
                   </span>
                 ) : null}
                 <strong className="timeline-tile-body">
-                  {i + 1}. {label}
+                  {reorder.slotOf(i) + 1}. {label}
                 </strong>
                 {!checked ? (
                   <div className="timeline-controls">

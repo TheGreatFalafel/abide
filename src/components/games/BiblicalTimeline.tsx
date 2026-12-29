@@ -132,7 +132,7 @@ export function BiblicalTimeline({ difficulty, onComplete, onBack }: GameSession
               )}
               <div className="timeline-tile-body">
                 <strong>
-                  {i + 1}. {e.label}
+                  {reorder.slotOf(i) + 1}. {e.label}
                 </strong>
                 {checked && (
                   <p className="muted tiny">

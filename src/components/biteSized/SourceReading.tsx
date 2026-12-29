@@ -56,7 +56,7 @@ export function SourceReading({ source }: { source: NonNullable<BiteStep['primar
           {text.more ? (
             <button
               type="button"
-              className="btn ghost sm bite-source-more"
+              className="bite-source-more"
               aria-expanded={expanded}
               onClick={() => setExpanded((v) => !v)}
             >

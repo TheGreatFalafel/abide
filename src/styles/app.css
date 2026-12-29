@@ -4557,7 +4557,15 @@ a.btn {
 }
 
 .bite-source-more {
-  margin-bottom: 0.25rem;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--teal, #0f6e5c);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--teal-deep, #0a4f42);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .bite-present-scene .bite-body {

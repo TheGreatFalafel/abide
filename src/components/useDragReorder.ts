@@ -158,9 +158,19 @@ export function useDragReorder(onMove: (from: number, to: number) => void, disab
     }
   }
 
+  /** Position a row would have if dropped now. */
+  function slotOf(i: number): number {
+    if (!drag) return i
+    if (i === drag.from) return drag.to
+    if (i > drag.from && i <= drag.to) return i - 1
+    if (i < drag.from && i >= drag.to) return i + 1
+    return i
+  }
+
   return {
     listRef,
     rowProps,
+    slotOf,
     dragging: drag !== null,
     /** True for the click the browser fires right after a drop. */
     wasDrag: () => justDragged.current,
