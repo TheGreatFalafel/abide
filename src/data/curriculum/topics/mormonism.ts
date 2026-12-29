@@ -138,7 +138,7 @@ export const MORMONISM: CurriculumTopic = {
       ],
       questions: INTERMEDIATE,
       reflectionPrompts: ['How could you explain grace without sounding dismissive of a friend’s sincerity?'],
-      furtherStudy: ['Read Ephesians 2:8–9 and 2 Nephi 25:23 (summary in lesson); note the contrast.'],
+      furtherStudy: ['Read Ephesians 2:8–9 and note how it contrasts with the 2 Nephi 25:23 reading.'],
     },
     {
       id: 'mo-engage-evidence',

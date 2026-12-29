@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { BiteConversationChoice, BiteExercise } from '../../lib/biteSized'
 import { AriReactionCue } from '../AriReactionCue'
+import { moveItem, useDragReorder } from '../useDragReorder'
 
 type Props = {
   exercise: BiteExercise
@@ -50,6 +51,7 @@ export function BiteExercisePanel({
   const [order, setOrder] = useState<number[]>(() =>
     exercise.kind === 'order' ? shuffleIndices(exercise.items.length, 42) : [],
   )
+  const reorder = useDragReorder((from, to) => setOrder((prev) => moveItem(prev, from, to)), checked)
   const [convoStep, setConvoStep] = useState(0)
   const [convoPick, setConvoPick] = useState<number | null>(null)
   const [convoRevealed, setConvoRevealed] = useState(false)
@@ -183,51 +185,53 @@ export function BiteExercisePanel({
     return (
       <div className="bite-exercise">
         <h2>{exercise.prompt}</h2>
-        <ol className="timeline-list bite-order">
+        {!checked ? (
+          <p className="muted tiny reorder-hint">Drag items into place, or use the arrows.</p>
+        ) : null}
+        <ol
+          ref={reorder.listRef}
+          className={`timeline-list bite-order reorder-list ${reorder.dragging ? 'is-dragging' : ''}`}
+        >
           {order.map((itemIndex, i) => {
             const label = exercise.items[itemIndex]
             const right = checked && itemIndex === exercise.answerOrder[i]
             const wrong = checked && !right
             return (
               <li
-                key={`${itemIndex}-${i}`}
-                className={`timeline-item ${right ? 'correct' : ''} ${wrong ? 'wrong' : ''}`}
+                key={itemIndex}
+                className={`timeline-item ${checked ? '' : 'reorder-row'} ${right ? 'correct' : ''} ${wrong ? 'wrong' : ''}`}
+                {...reorder.rowProps(i)}
               >
-                <div className="timeline-controls">
-                  <button
-                    type="button"
-                    className="btn ghost sm"
-                    aria-label={`Move ${label} earlier`}
-                    disabled={checked || i === 0}
-                    onClick={() => {
-                      setOrder((prev) => {
-                        const next = [...prev]
-                        ;[next[i - 1], next[i]] = [next[i], next[i - 1]]
-                        return next
-                      })
-                    }}
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    className="btn ghost sm"
-                    aria-label={`Move ${label} later`}
-                    disabled={checked || i === order.length - 1}
-                    onClick={() => {
-                      setOrder((prev) => {
-                        const next = [...prev]
-                        ;[next[i + 1], next[i]] = [next[i], next[i + 1]]
-                        return next
-                      })
-                    }}
-                  >
-                    ↓
-                  </button>
-                </div>
-                <strong>
+                {!checked ? (
+                  <span className="timeline-grip reorder-grip" data-drag-handle aria-hidden>
+                    ⋮⋮
+                  </span>
+                ) : null}
+                <strong className="timeline-tile-body">
                   {i + 1}. {label}
                 </strong>
+                {!checked ? (
+                  <div className="timeline-controls">
+                    <button
+                      type="button"
+                      className="btn ghost sm"
+                      aria-label={`Move ${label} earlier`}
+                      disabled={i === 0}
+                      onClick={() => setOrder((prev) => moveItem(prev, i, i - 1))}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="btn ghost sm"
+                      aria-label={`Move ${label} later`}
+                      disabled={i === order.length - 1}
+                      onClick={() => setOrder((prev) => moveItem(prev, i, i + 1))}
+                    >
+                      ↓
+                    </button>
+                  </div>
+                ) : null}
               </li>
             )
           })}

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { timelineSetsForDifficulty, type TimelineEvent } from '../../data/games/timeline'
 import type { GameSessionProps } from '../../games/types'
+import { moveItem, useDragReorder } from '../useDragReorder'
 import { GameChrome } from './GameChrome'
 
 function shuffle<T>(items: T[], seed: number): T[] {
@@ -32,9 +33,11 @@ export function BiblicalTimeline({ difficulty, onComplete, onBack }: GameSession
     set ? shuffle(set.events, seed) : [],
   )
   const [checked, setChecked] = useState(false)
-  const [draggingId, setDraggingId] = useState<string | null>(null)
-  const [overId, setOverId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const reorder = useDragReorder((from, to) => {
+    setSelectedId(null)
+    setOrder((prev) => moveItem(prev, from, to))
+  }, checked)
 
   if (!set) {
     return (
@@ -90,25 +93,26 @@ export function BiblicalTimeline({ difficulty, onComplete, onBack }: GameSession
       }
     >
       <p className="muted">
-        Drag tiles to arrange events from earliest to latest (relative biblical order). On touch
-        devices, tap one tile then tap another to move it there.
+        Drag tiles to arrange events from earliest to latest (relative biblical order). You can
+        also tap one tile and then tap another to move it there.
       </p>
-      <ol className="timeline-list">
+      <ol
+        ref={reorder.listRef}
+        className={`timeline-list reorder-list ${reorder.dragging ? 'is-dragging' : ''}`}
+      >
         {order.map((e, i) => {
           const right = checked && e.id === correctOrder[i]?.id
           const wrong = checked && !right
-          const isDragging = draggingId === e.id
           const isSelected = selectedId === e.id
-          const isOver = overId === e.id && draggingId && draggingId !== e.id
           return (
             <li
               key={e.id}
-              className={`timeline-item timeline-tile ${right ? 'correct' : ''} ${wrong ? 'wrong' : ''} ${
-                isDragging || isSelected ? 'dragging' : ''
-              } ${isOver ? 'drop-target' : ''}`}
-              draggable={!checked}
+              className={`timeline-item ${checked ? '' : 'reorder-row'} ${right ? 'correct' : ''} ${wrong ? 'wrong' : ''} ${
+                isSelected && !checked ? 'drop-target' : ''
+              }`}
+              {...reorder.rowProps(i)}
               onClick={() => {
-                if (checked) return
+                if (checked || reorder.wasDrag()) return
                 if (!selectedId) {
                   setSelectedId(e.id)
                   return
@@ -120,37 +124,12 @@ export function BiblicalTimeline({ difficulty, onComplete, onBack }: GameSession
                 moveId(selectedId, e.id)
                 setSelectedId(null)
               }}
-              onDragStart={(ev) => {
-                if (checked) {
-                  ev.preventDefault()
-                  return
-                }
-                setSelectedId(null)
-                ev.dataTransfer.setData('text/plain', e.id)
-                ev.dataTransfer.effectAllowed = 'move'
-                setDraggingId(e.id)
-              }}
-              onDragEnd={() => {
-                setDraggingId(null)
-                setOverId(null)
-              }}
-              onDragOver={(ev) => {
-                if (checked || !draggingId) return
-                ev.preventDefault()
-                setOverId(e.id)
-              }}
-              onDragLeave={() => setOverId((cur) => (cur === e.id ? null : cur))}
-              onDrop={(ev) => {
-                ev.preventDefault()
-                const fromId = ev.dataTransfer.getData('text/plain') || draggingId
-                setOverId(null)
-                setDraggingId(null)
-                if (fromId) moveId(fromId, e.id)
-              }}
             >
-              <span className="timeline-grip" aria-hidden>
-                ⋮⋮
-              </span>
+              {!checked && (
+                <span className="timeline-grip reorder-grip" data-drag-handle aria-hidden>
+                  ⋮⋮
+                </span>
+              )}
               <div className="timeline-tile-body">
                 <strong>
                   {i + 1}. {e.label}

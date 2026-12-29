@@ -148,8 +148,9 @@ Signed-in or anonymous Next deployments can call `POST /api/bible/esv` with `X-E
 - XP uses `curriculum_lesson` progress events only after quiz + reflection — not for opening a lesson.
 - Topics: Doctrine of Scripture, Doctrine of God, The Nature of Man, Doctrine of Christ, Doctrine of Salvation, Doctrine of the Church, Doctrine of Last Things (Reformed; Grudem-organized; Sproul/MacArthur supplementary attribution). Catalog version 2 preserves prior completions.
 - **Bite-sized lessons:** catalog content compiles into stepped sessions (`src/lib/biteSized/`, `BiteSizedLessonSession`) — intro → teach → scripture → practice → apply → deeper → review. Partial progress resumes via `curriculum.draft` (cleared on complete). See `docs/phase3-bite-sized.md`.
-- **Church History (Phase 4):** Learn → **History** tab. First era: Early Church (`early-church`, five lessons) using the same bite engine, plus `primary_source` blocks and timeline/match practice. See `docs/phase4-church-history.md`.
+- **Church History (Phase 4):** Learn → **History** tab. First era: Early Church (`early-church`, five lessons) using the same bite engine, plus in-app source readings and timeline/match practice. See `docs/phase4-church-history.md`.
 - **Evangelism & Apologetics (Phase 5–7):** Learn → **Witness** tab. Gospel foundations, Christian Apologetics, sharing your faith, worldviews (**Atheism**, **Understanding Islam**). Catalog version 6. See `docs/phase5-evangelism-apologetics.md`, `docs/phase6-christian-apologetics.md`, and `docs/phase7-understanding-islam.md`.
+- **In-app source readings:** every curriculum lesson includes at least one public-domain excerpt, readable and expandable inside the lesson (`src/data/curriculum/lessonReadings*.json`). Ordering exercises support drag and drop as well as the arrow buttons.
 
 ### Biblical Greek & Hebrew
 - Learn tab tracks for **Biblical Greek** and **Biblical Hebrew** (`src/data/languages/`) — 8 lessons each from alphabet through guided passage reading.

@@ -1,6 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_HUME_DIALOGUES,
   SOURCE_FRAME_SUP,
   SOURCE_PACKER_ORG,
   SOURCE_SPROUL_EVANG,
@@ -178,18 +177,6 @@ export const WORLDVIEW_ATHEISM: CurriculumTopic = {
           passage: passage('acts', 'Acts', 17, 24, 28),
           note:
             'Interpretation: Paul proclaims the Creator who gives life and breath to all, in whom we live and move — a theistic frame for meaning and accountability.',
-        },
-        {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_HUME_DIALOGUES.authorOrBody,
-          work: PRIMARY_HUME_DIALOGUES.work,
-          approxDate: PRIMARY_HUME_DIALOGUES.approxDate,
-          context:
-            'Hume’s dialogues explore arguments about natural religion and the limits of inferring God’s nature from the world. Later atheists and skeptics often draw on related themes about evidence and design. Use PD text carefully; do not pretend Hume speaks for every modern atheist.',
-          significance:
-            'Shows a historically influential skeptical challenge to natural theology. Christians should understand the challenge before answering with Scripture and reason.',
-          rightsNote: PRIMARY_HUME_DIALOGUES.rightsNote,
-          reference: PRIMARY_HUME_DIALOGUES.reference,
         },
         {
           kind: 'distinction',

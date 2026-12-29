@@ -116,7 +116,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'Where are you tempted to treat a nation or institution as ultimate security?',
         'How does pilgrim hope shape how you serve your city now?',
       ],
-      furtherStudy: ['Augustine, City of God (public-domain translations; sample books, do not paste copyrighted editions).'],
     },
     {
       id: 'med-monasticism',
@@ -184,7 +183,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'What ordered habits of prayer and work would help you now?',
         'Where might “spiritual” rules quietly replace grace in your life?',
       ],
-      furtherStudy: ['Benedict’s Rule (public-domain English translations).'],
       reviewFromLessonIds: ['med-augustine-rome'],
     },
     {
@@ -211,7 +209,7 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
           interpretation:
             'Reformed theology rejects a perpetual papal supremacy as necessary for the church’s being, while acknowledging Rome’s historic influence.',
           disagreement:
-            'Roman Catholic and Orthodox accounts of primacy and the filioque differ; Abide teaches TMS on the filioque and describes other views.',
+            'Roman Catholics hold that the pope has supreme authority over the whole church. Eastern Orthodox churches see the bishop of Rome historically as first among equals and reject the Western addition of “and the Son” to the creed. Most Protestants, including this curriculum, keep the filioque while rejecting papal supremacy.',
         },
       ],
       questions: five('med3', [
@@ -255,7 +253,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How do you pursue unity without ignoring real doctrinal disagreements?',
         'Where does Christlike shepherding challenge worldly models of power?',
       ],
-      furtherStudy: ['Schaff, History of the Christian Church (PD) on the schism — themes only.'],
       reviewFromLessonIds: ['med-augustine-rome', 'med-monasticism'],
     },
     {
@@ -324,7 +321,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How can careful thinking serve love of God rather than pride?',
         'Where do you need Scripture to correct your assumptions?',
       ],
-      furtherStudy: ['Anselm, Proslogion (PD translations) — short excerpts only.'],
       reviewFromLessonIds: ['med-papacy-schism'],
     },
     {
@@ -393,7 +389,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How does access to Scripture in your language shape your discipleship?',
         'What reform might God want in your own habits, not only in “the church out there”?',
       ],
-      furtherStudy: ['Schaff (PD) on Wycliffe and Hus — narrative themes.'],
       reviewFromLessonIds: ['med-scholasticism'],
     },
   ],

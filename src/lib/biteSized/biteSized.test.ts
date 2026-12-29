@@ -8,6 +8,7 @@ beforeEach(() => {
   })
 })
 import { getCurriculumLesson, listCurriculumTopics } from '../../data/curriculum'
+import { lessonsWithReadings, loadReadingTexts } from '../../data/curriculum/lessonReadings'
 import { getLanguageLesson } from '../../data/languages'
 import { createInitialState } from '../types'
 import {
@@ -65,7 +66,7 @@ describe('bite-sized compilers', () => {
     expect(practice.every((s) => s.exercise?.kind === 'mc' || s.exercise?.kind === 'true_false')).toBe(
       true,
     )
-    expect(bite.steps.some((s) => s.kind === 'reading' && Boolean(s.primarySource?.excerpt))).toBe(
+    expect(bite.steps.some((s) => s.kind === 'reading' && Boolean(s.primarySource))).toBe(
       true,
     )
     expect(bite.steps.some((s) => s.disagreement)).toBe(false)
@@ -81,20 +82,20 @@ describe('bite-sized compilers', () => {
     expect(gospelBite.steps.some((s) => Boolean(s.disagreement))).toBe(false)
   })
 
-  it('gives every church-history lesson a readable source excerpt', () => {
-    const missing: string[] = []
+  it('gives every curriculum lesson at least one reading with in-app text', async () => {
+    const ids: string[] = []
     for (const topic of listCurriculumTopics()) {
-      if (topic.domain !== 'church-history') continue
       for (const lesson of topic.lessons) {
+        ids.push(lesson.id)
         const bite = compileCurriculumBiteLesson(topic, lesson)
         const readings = bite.steps.filter((s) => s.kind === 'reading')
-        const readable =
-          readings.length > 0 &&
-          readings.every((s) => Boolean(s.primarySource?.excerpt?.trim()) && !/^summary\b/i.test(s.primarySource?.excerpt ?? ''))
-        if (!readable) missing.push(lesson.id)
+        const texts = await loadReadingTexts(lesson.id)
+        expect(readings.length, lesson.id).toBeGreaterThan(0)
+        expect(texts.length, lesson.id).toBe(readings.length)
+        for (const t of texts) expect(t.excerpt.length, lesson.id).toBeGreaterThan(150)
       }
     }
-    expect(missing).toEqual([])
+    expect(lessonsWithReadings().sort()).toEqual(ids.sort())
   })
 
   it('varies opening steps across lessons', () => {
@@ -150,7 +151,7 @@ describe('bite-sized compilers', () => {
     expect(found!.topic.domain).toBe('church-history')
     const bite = compileCurriculumBiteLesson(found!.topic, found!.lesson)
     expect(bite.domain).toBe('church-history')
-    expect(bite.steps.some((s) => s.primarySource?.work.includes('Nicene'))).toBe(true)
+    expect(bite.steps.some((s) => s.primarySource?.work.includes('Nicaea'))).toBe(true)
     expect(bite.steps.some((s) => s.exercise?.kind === 'order')).toBe(true)
     expect(bite.steps.some((s) => s.distinctionLabels?.biblical)).toBe(true)
     const practice = bite.steps.filter((s) => s.kind === 'practice')
@@ -173,7 +174,7 @@ describe('bite-sized compilers', () => {
     }
   })
 
-  it('compiles Understanding Islam conversations and Quran source stubs', () => {
+  it('compiles Understanding Islam conversations and Quran readings', () => {
     const engage = getCurriculumLesson('is-engage-objections')
     expect(engage).toBeTruthy()
     const bite = compileCurriculumBiteLesson(engage!.topic, engage!.lesson)

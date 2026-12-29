@@ -87,7 +87,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
         'Where do you need fresh repentance, not only correct opinions?',
         'How can you pursue both warmth and sound doctrine?',
       ],
-      furtherStudy: ['Jonathan Edwards, “Religious Affections” (PD) — sample themes.'],
     },
     {
       id: 'mod-missions',
@@ -164,7 +163,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
         'Where are you tempted to soft-pedal truth to keep peace?',
         'How can you contend for the faith with gentleness?',
       ],
-      furtherStudy: ['Spurgeon sermons (PD) — verify titles; paraphrase themes only.'],
       reviewFromLessonIds: ['mod-missions'],
     },
     {
@@ -191,7 +189,7 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
           interpretation:
             'Inerrancy means Scripture does not err in all it affirms; it is not a claim that every copyist mark is magical.',
           disagreement:
-            'Limited inerrancy and neo-orthodox views differ; describe fairly while teaching full inerrancy.',
+            'Some Christians hold limited inerrancy, trusting Scripture fully on salvation and faith while allowing errors in historical or scientific details. Neo-orthodox theology treats the Bible as a human witness through which God speaks. This curriculum teaches that Scripture is without error in all it affirms.',
         },
       ],
       questions: five('mod4', [
@@ -205,7 +203,6 @@ export const MODERN_CHRISTIANITY: CurriculumTopic = {
         'Where do modern assumptions quietly edit Jesus’ words in your mind?',
         'How does trusting Scripture’s truthfulness change how you read hard passages?',
       ],
-      furtherStudy: ['Chicago Statement on Biblical Inerrancy (1978) — public statement text.'],
       reviewFromLessonIds: ['mod-spurgeon-downgrade'],
     },
     {

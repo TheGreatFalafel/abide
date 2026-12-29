@@ -1,6 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_HUME_DIALOGUES,
   SOURCE_FRAME_SUP,
   SOURCE_SPROUL_EVANG,
 } from '../evangelismSources'
@@ -137,15 +136,6 @@ export const ATHEISM_NATURALISM: CurriculumTopic = {
           title: 'Evil and hope',
           body:
             'Evil is not a throwaway objection. Christianity traces it to the fall (Genesis 3), affirms God’s wise purposes (Genesis 50:20), and centers hope in the cross (Acts 2:23; 4:28). Arguments may clear fog; they do not replace the gospel.',
-        },
-        {
-          kind: 'primary_source',
-          ...PRIMARY_HUME_DIALOGUES,
-          context: 'Enlightenment critique of natural religion and miracle testimony.',
-          significance:
-            'Shows why miracle claims became contested — use as historical background for fair dialogue, not as the final word.',
-          excerpt:
-            'Summary only: Hume argued uniform experience weighs against miracle reports — a challenge Christians answer with evidence and worldview, not mockery.',
         },
         {
           kind: 'distinction',

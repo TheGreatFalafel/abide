@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { loadReadingTexts } from '../../data/curriculum/lessonReadings'
 import type { LanguageTrackId } from '../../data/languages'
 import { fetchPassage, type PassageContent } from '../../lib/bibleApi'
 import {
@@ -26,6 +27,7 @@ import { useScrollOnChange } from '../../lib/useScrollOnChange'
 import type { UserState } from '../../lib/types'
 import { EsvAttribution } from '../EsvAttribution'
 import { BiteExercisePanel } from './BiteExercisePanel'
+import { SourceReading } from './SourceReading'
 import { StudyResourceList } from './StudyResourceList'
 
 type Props = {
@@ -215,6 +217,11 @@ export function BiteSizedLessonSession({
   }, [lesson, user.translationId, user.esvApiKey])
 
   useEffect(() => {
+    // Warm the readings chunk so the first reading step opens without a wait.
+    if (subject === 'curriculum') loadReadingTexts(lessonId).catch(() => undefined)
+  }, [subject, lessonId])
+
+  useEffect(() => {
     const cancel = loadPassages()
     return cancel
   }, [loadPassages, loadNonce])
@@ -359,7 +366,7 @@ export function BiteSizedLessonSession({
             <h3>{step.term}</h3>
             {step.body ? <p>{step.body}</p> : null}
           </section>
-        ) : step.body && step.kind !== 'practice' && step.kind !== 'reading' ? (
+        ) : step.body && step.kind !== 'practice' ? (
           <p className="bite-body">{step.body}</p>
         ) : null}
 
@@ -441,7 +448,6 @@ export function BiteSizedLessonSession({
 
         {(step.biblical || step.interpretation) && (
           <section className="curr-block distinction">
-            <h3>Text and teaching</h3>
             {step.biblical ? (
               <p>
                 <strong>
@@ -469,44 +475,7 @@ export function BiteSizedLessonSession({
           </section>
         )}
 
-        {step.primarySource ? (
-          <section className="curr-block bite-primary-source" aria-label="Primary source">
-            <p className="eyebrow">Primary source</p>
-            <h3>{step.primarySource.work}</h3>
-            <p className="muted tiny">
-              {step.primarySource.authorOrBody}
-              {step.primarySource.approxDate ? ` · ${step.primarySource.approxDate}` : ''}
-            </p>
-            <p>{step.primarySource.context}</p>
-            {step.primarySource.excerpt ? (
-              <blockquote className="bite-source-excerpt">
-                {step.primarySource.excerpt.split(/\n\n+/).map((para) => (
-                  <p key={para.slice(0, 48)}>{para}</p>
-                ))}
-              </blockquote>
-            ) : (
-              <p className="muted">
-                The lesson summarizes this source. Open the full text below when a public-domain edition is linked.
-              </p>
-            )}
-            <p>
-              <strong>Why it matters:</strong> {step.primarySource.significance}
-            </p>
-            {step.primarySource.fullTextUrl ? (
-              <p>
-                <a href={step.primarySource.fullTextUrl} target="_blank" rel="noopener noreferrer">
-                  Read the full text
-                </a>
-              </p>
-            ) : null}
-            {step.primarySource.reference ? (
-              <p className="muted tiny">
-                <strong>Edition:</strong> {step.primarySource.reference}
-              </p>
-            ) : null}
-            <p className="muted tiny">{step.primarySource.rightsNote}</p>
-          </section>
-        ) : null}
+        {step.primarySource ? <SourceReading source={step.primarySource} /> : null}
 
         {step.kind === 'practice' && step.exercise ? (
           <BiteExercisePanel

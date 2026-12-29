@@ -31,8 +31,6 @@ export * from './access'
 export { assembleCurriculumQuestions } from './quizBank'
 export { curriculumPrimaryPassagesReady } from './scriptureGate'
 export { validateCurriculumTopic, assertValidTopic, validatePassageRef } from './validate'
-export { lessonShowsChristianDisagreement } from './disagreementPolicy'
-export { readingsForLesson, recommendedReadingForLesson } from './lessonReadings'
 
 /**
  * Published Learn curriculum topics (browse order).

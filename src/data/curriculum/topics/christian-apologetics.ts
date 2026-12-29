@@ -1,8 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_AQUINAS_SUMMA,
-  PRIMARY_HUME_DIALOGUES,
-  PRIMARY_TACITUS_ANNALS,
   SOURCE_FRAME_SUP,
   SOURCE_PACKER_ORG,
   SOURCE_SPROUL_EVANG,
@@ -90,16 +87,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
           term: 'Moral argument',
           explanation:
             'If objective moral duties and values are real, what grounds them? Theists often point to God’s character; critics offer evolutionary or constructivist accounts. Represent the strongest secular option your friend holds.',
-        },
-        {
-          kind: 'primary_source',
-          ...PRIMARY_AQUINAS_SUMMA,
-          context:
-            'Medieval scholastic summary of ways people reason from motion, causation, contingency, degrees, and teleology toward a first cause — classical theism’s textbook locus.',
-          significance:
-            'Shows that “arguments for God” are old, careful, and contested — not a modern internet invention. Use as history of argument, not as a magic proof.',
-          excerpt:
-            'Summary (not a modern translation paste): Aquinas outlines five ways from observed features of the world toward a first mover / first cause / necessary being / maximal goodness / intelligent director — then identifies this with what is called God.',
         },
         {
           kind: 'scripture_focus',
@@ -320,16 +307,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
             'A pedagogical strategy that starts from widely granted historical points (e.g., Jesus’ death by crucifixion; early belief that he appeared) and asks which explanation fits best. It is a teaching tool, not a claim that every scholar grants every Christian conclusion.',
         },
         {
-          kind: 'primary_source',
-          ...PRIMARY_TACITUS_ANNALS,
-          context:
-            'Tacitus reports Nero’s persecution after the Rome fire and mentions Christus executed under Pontius Pilate — a hostile Roman notice of Christian origins.',
-          significance:
-            'Supports that early Christians were known, and that Jesus’ execution under Pilate was treated as historical by a non-Christian historian. It does not by itself prove the resurrection.',
-          excerpt:
-            'Summary of Annals 15.44 (PD tradition): Tacitus notes that Christus, from whom the name Christian derived, suffered the extreme penalty under Tiberius at the hands of Pontius Pilatus, and that a deadly superstition broke out again in Judea and Rome.',
-        },
-        {
           kind: 'teaching',
           title: 'What alternatives must explain',
           body:
@@ -432,16 +409,6 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
           title: 'What not to say',
           body:
             'Avoid: “It was for the best” as a first response to trauma; “God needed another angel”; blaming every illness on the sufferer’s secret sin; or treating free will as a complete solution to natural disasters. Prefer presence, lament, the crucified God, and honest limits.',
-        },
-        {
-          kind: 'primary_source',
-          ...PRIMARY_HUME_DIALOGUES,
-          context:
-            'Hume’s Dialogues famously press design and evil-related challenges to natural theology.',
-          significance:
-            'A classic skeptical voice: take the objection seriously as philosophy, then answer as Christians under Scripture — not by insulting Hume’s readers.',
-          excerpt:
-            'Summary only: interlocutors debate whether natural evil and disorder undermine inferences to a wise, good designer. Use as a prompt to state the problem fairly.',
         },
         {
           kind: 'scripture_focus',
@@ -599,7 +566,7 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
           interpretation:
             'Reformed evangelicals affirm creation and providence; scientific models are evaluated without treating methodological naturalism in the lab as a worldview that excludes God.',
           disagreement:
-            'Young-earth, old-earth, and evolutionary-creation views debate mechanisms among believers. Atheists may equate science with naturalism. State which debate you are in.',
+            'Young-earth creationists read Genesis 1 as six ordinary days a few thousand years ago. Old-earth creationists accept an ancient universe and read the days as long ages or a literary framework. Evolutionary creationists hold that God created through evolutionary processes.',
         },
       ],
       interactiveExercises: [
@@ -802,7 +769,7 @@ export const CHRISTIAN_APOLOGETICS: CurriculumTopic = {
           interpretation:
             'Reformed evangelicals confess sola Christus for salvation while affirming common grace goods and truthful representation of other faiths.',
           disagreement:
-            'Inclusivists and pluralists within broader Christianity debate destiny of the unevangelized. Represent their views fairly; this course holds historic Reformed exclusivism with humility of manner.',
+            'Inclusivists affirm that salvation comes only through Christ but hold that some who never hear the gospel may be saved through him. Pluralists hold that many religions are valid paths to God. This curriculum holds that salvation comes through conscious faith in Christ.',
         },
       ],
       interactiveExercises: [

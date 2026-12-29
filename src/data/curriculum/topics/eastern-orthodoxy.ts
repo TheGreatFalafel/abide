@@ -105,7 +105,7 @@ export const EASTERN_ORTHODOXY: CurriculumTopic = {
       ],
       questions: BEGINNER,
       reflectionPrompts: ['Thank God for shared Trinitarian faith; ask for humility before unfamiliar worship forms.'],
-      furtherStudy: ['Read the Nicene Creed and note christological affirmations shared across traditions.'],
+      furtherStudy: ['Read John 1:1–3 and note what it affirms about Christ.'],
     },
     {
       id: 'eo-beliefs-scripture',
@@ -141,7 +141,6 @@ export const EASTERN_ORTHODOXY: CurriculumTopic = {
       ],
       questions: INTERMEDIATE,
       reflectionPrompts: ['Read Romans 3–5 with a friend and ask what gives assurance before God.'],
-      furtherStudy: ['Compare Romans 5:12 with Orthodox readings of *eph\' hō* in commentaries.'],
     },
     {
       id: 'eo-engage-deeper',

@@ -408,7 +408,7 @@ export const DOCTRINE_OF_SCRIPTURE: CurriculumTopic = {
           interpretation:
             'Reformed theology teaches that the canon was recognized, not created, by the church: books carried divine authority because of their prophetic or apostolic origin and self-authenticating qualities (consistency with earlier revelation, transformative power, widespread reception by believing communities), and councils later affirmed publicly what God had already given.',
           disagreement:
-            'Some traditions (notably Roman Catholic teaching) hold that the church\u2019s authoritative decision effectively settles and in some sense establishes the canon, including additional Old Testament books (the Apocrypha) that Protestant Reformed theology does not receive as canonical Scripture. Some popular skeptical claims suggest the canon was politically imposed centuries later by a single council; historically, the core New Testament books were widely received and used as Scripture well before any formal conciliar list. This lesson teaches the Protestant "recognition, not creation" view while naming these other positions fairly.',
+            'Some traditions (notably Roman Catholic teaching) hold that the church\u2019s authoritative decision effectively settles and in some sense establishes the canon, including additional Old Testament books (the Apocrypha) that Protestant Reformed theology does not receive as canonical Scripture. This lesson teaches the Protestant "recognition, not creation" view while naming these other positions fairly.',
         },
         {
           kind: 'concept',
