@@ -74,7 +74,7 @@ export const REFORMATION: CurriculumTopic = {
           interpretation:
             'Reformed Protestantism teaches forensic justification by faith alone in Christ alone, grounded in Scripture’s authority.',
           disagreement:
-            'Rome at Trent rejected sola fide as Protestants defined it; Abide teaches the Reformation gospel and describes the Catholic alternative fairly.',
+            'Roman Catholic teaching describes justification as including an inward renewal of the person, received through the sacraments and increased through good works done in grace. Protestants hold that God declares sinners righteous on the basis of Christ’s righteousness, received by faith alone.',
         },
       ],
       questions: five('ref1', [
@@ -88,7 +88,6 @@ export const REFORMATION: CurriculumTopic = {
         'Where are you still tempted to trust your performance more than Christ’s righteousness?',
         'How does “the righteous shall live by faith” reshape a current fear?',
       ],
-      furtherStudy: ['Luther, Freedom of a Christian (PD translations).'],
     },
     {
       id: 'ref-zwingli-calvin',
@@ -114,7 +113,7 @@ export const REFORMATION: CurriculumTopic = {
           interpretation:
             'Reformed churches seek worship and polity regulated by Scripture for God’s glory and the flock’s good.',
           disagreement:
-            'Lutheran and Reformed views of the Supper differ; Abide notes the debate without mockery.',
+            'Lutherans teach that Christ’s true body and blood are present in, with, and under the bread and wine. Zwingli stressed the Supper as a memorial. Calvin taught that believers truly feed on Christ spiritually through the Holy Spirit while his body remains in heaven.',
         },
       ],
       questions: five('ref2', [
@@ -128,7 +127,6 @@ export const REFORMATION: CurriculumTopic = {
         'How does God’s glory (not your brand) shape how you serve?',
         'What would more Word-centered habits look like in your week?',
       ],
-      furtherStudy: ['Calvin, Institutes (PD older translations) — sample book 1 themes.'],
       reviewFromLessonIds: ['ref-luther'],
     },
     {
@@ -155,7 +153,7 @@ export const REFORMATION: CurriculumTopic = {
           interpretation:
             'Christians honor civil authority without making the state the church’s head in matters of faith.',
           disagreement:
-            'Anabaptist radicalism and magisterial reform disagreed on church-state ties and baptism; describe both accurately.',
+            'Luther, Zwingli, and Calvin kept infant baptism and worked with civil rulers to reform the church. Anabaptists baptized only professing believers and held that the church should be separate from the state.',
         },
       ],
       questions: five('ref3', [
@@ -169,7 +167,6 @@ export const REFORMATION: CurriculumTopic = {
         'Where must you honor authority — and where must you obey God first?',
         'How does your baptism (or desire for it) testify to the gospel?',
       ],
-      furtherStudy: ['Foxe’s Book of Martyrs (PD) — selected English martyr narratives.'],
       reviewFromLessonIds: ['ref-zwingli-calvin'],
     },
     {
@@ -196,7 +193,7 @@ export const REFORMATION: CurriculumTopic = {
           interpretation:
             'Abide teaches justification by faith alone and Scripture as the only infallible rule, describing Trent’s alternative without caricature.',
           disagreement:
-            'Catholic and Protestant readings of justification and canon remain divided; state both sides fairly.',
+            'Catholics receive Scripture and sacred tradition together and include the deuterocanonical books in the Old Testament. Protestants hold Scripture alone as the final infallible authority and follow the shorter Hebrew canon. The two sides also remain divided over whether justification is a declaration received by faith alone.',
         },
       ],
       questions: five('ref4', [
@@ -210,7 +207,6 @@ export const REFORMATION: CurriculumTopic = {
         'Can you explain justification clearly to a Catholic friend without contempt?',
         'Where do you need Scripture to correct a “gospel plus” habit?',
       ],
-      furtherStudy: ['Compare Romans 3–4 with a fair summary of Trent’s justification canons (paraphrase; do not paste copyrighted texts).'],
       reviewFromLessonIds: ['ref-luther'],
     },
     {
@@ -237,7 +233,7 @@ export const REFORMATION: CurriculumTopic = {
           interpretation:
             'Confessions serve the church under Scripture — they are subordinate standards, not rivals to the Bible.',
           disagreement:
-            'Presbyterian, Congregational, and Baptist polities differ; describe fairly while teaching local-church autonomy with qualified male elders per TMS.',
+            'Presbyterians govern through elders connected in regional and national assemblies. Congregationalists and Baptists hold that each local church governs itself under Christ. This curriculum teaches local-church autonomy led by qualified male elders.',
         },
       ],
       questions: five('ref5', [
@@ -251,7 +247,6 @@ export const REFORMATION: CurriculumTopic = {
         'How might a catechism question help you teach your household?',
         'Where do you need both sound doctrine and earnest holiness?',
       ],
-      furtherStudy: ['Westminster Shorter Catechism Q1–Q3 (PD).'],
       reviewFromLessonIds: ['ref-trent'],
     },
   ],

@@ -91,8 +91,6 @@ export const GOSPEL_FOUNDATIONS: CurriculumTopic = {
             'Genesis presents God as Creator; humans as image-bearers; and the fall as disobedience with cosmic consequences. Romans connects Adam’s sin to universal death and condemnation.',
           interpretation:
             'Reformed evangelicals confess original sin and total inability to save ourselves, while affirming remaining human dignity. Evangelism therefore calls for repentance toward God, not mere lifestyle coaching.',
-          disagreement:
-            'Some traditions minimize original guilt or treat the fall mainly as a mythic metaphor. Secular views often locate the human problem only in ignorance, oppression, or biology. Represent those views fairly before answering from Scripture.',
         },
         {
           kind: 'attribution',
@@ -191,8 +189,6 @@ export const GOSPEL_FOUNDATIONS: CurriculumTopic = {
             'The New Testament proclaims Jesus as the incarnate Son who died for sins and rose on the third day, appearing to witnesses.',
           interpretation:
             'Reformed evangelicals receive the cross as substitutionary and the resurrection as bodily and historical. Evangelism therefore proclaims a Person and finished work, not vague spirituality.',
-          disagreement:
-            'Some views treat the cross as only moral influence, or the resurrection as only “spiritual.” Represent those claims accurately, then show why Paul says that if Christ has not been raised, faith is futile (1 Cor 15).',
         },
         {
           kind: 'attribution',
@@ -274,8 +270,6 @@ export const GOSPEL_FOUNDATIONS: CurriculumTopic = {
             'Acts calls for repentance; Paul teaches justification by faith apart from works of the law, and insists that faith works through love.',
           interpretation:
             'Reformed evangelicals refuse both works-righteousness and antinomian “faith” that never turns. Evangelism invites trust in Christ, not self-salvation projects.',
-          disagreement:
-            'Some religious systems treat acceptance with God as cooperation that merits grace. Represent those claims carefully; answer with Scripture rather than mockery.',
         },
         {
           kind: 'attribution',
@@ -367,8 +361,6 @@ export const GOSPEL_FOUNDATIONS: CurriculumTopic = {
             'Jesus and the apostles claim unique saving mediation in Christ (John 14:6; Acts 4:12).',
           interpretation:
             'Reformed evangelicals hold that salvation is in Christ alone while affirming common grace goods outside the church. Evangelism warns and invites without pretending all religions teach the same gospel.',
-          disagreement:
-            'Pluralist views hold that many paths equally reconcile to God. Represent pluralism accurately as a serious claim; answer with Christ’s own words and the apostolic gospel, not with contempt for neighbors.',
         },
         {
           kind: 'attribution',

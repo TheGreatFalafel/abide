@@ -1,7 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_HADITH,
-  PRIMARY_QURAN,
   SOURCE_SPROUL_EVANG,
 } from '../evangelismSources'
 import { SOURCE_MACARTHUR_SUP, mc, passage } from './_helpers'
@@ -98,22 +96,14 @@ export const UNDERSTANDING_ISLAM: CurriculumTopic = {
             'The shahada (creed), salat (prayer), zakat (almsgiving), sawm (fasting in Ramadan), and hajj (pilgrimage) structure Muslim practice. Muslims worship in mosques. Diversity exists among Sunni, Shia, Sufi, and cultural Muslims — do not assume uniform practice.',
         },
         {
-          kind: 'primary_source',
-          ...PRIMARY_QURAN,
-          context: 'Islamic scripture cited by surah and ayah in lessons — paraphrase only in app text.',
-          significance: 'Primary source for what Muslims affirm; describe fairly from reputable translations in study, not pasted here.',
-        },
-        {
           kind: 'distinction',
           biblical: 'Colossians 4:5–6 calls for gracious speech; John 14:6 confesses Christ as the way.',
           interpretation: 'Witness begins with friendship and truth, not insults toward Muhammad or the Quran.',
-          disagreement: 'Muslims reject Trinity and crucifixion as taught in the Quran — know official teaching while honoring individuals.',
         },
         { kind: 'attribution', teacherId: 'sproul', work: 'Published Ligonier teaching (themes)', note: 'Supplementary cue: exclusivity of Christ — paraphrase only.' },
       ],
       questions: BEGINNER,
       reflectionPrompts: ['Pray for a Muslim neighbor by name.', 'What would it look like to listen first this week?'],
-      furtherStudy: ['Learn the meaning of the shahada from an Islamic introduction (paraphrase in your notes).'],
     },
     {
       id: 'is-beliefs-response',
@@ -141,16 +131,9 @@ export const UNDERSTANDING_ISLAM: CurriculumTopic = {
             'Muslims often claim Bible corruption (*tahrif*); Christians point to manuscript evidence and Isaiah 40:8. Muhammad is seal of the prophets (Quran 33:40); Galatians 1:8–9 and Deuteronomy 18:20–22 test prophetic claims. Salvation in Islam involves faith and deeds weighed with hope in mercy; Scripture teaches grace through faith with assurance possible (Ephesians 2:8–9; 1 John 5:13). All are sinners needing a Savior (Romans 3:23; 5:12).',
         },
         {
-          kind: 'primary_source',
-          ...PRIMARY_HADITH,
-          context: 'Second-tier authority in Sunni Islam after Quran.',
-          significance: 'Use named collections when describing practice; note Sunni/Shia differences in corpora.',
-        },
-        {
           kind: 'distinction',
           biblical: 'Hebrews 1:1–2 teaches God’s final word in the Son; 1 Corinthians 15 centers the cross.',
           interpretation: 'Explain Trinity as one God in three persons, not three gods.',
-          disagreement: 'Historical sources (Tacitus, Josephus) mention crucifixion outside the Gospels — use carefully, not as replacing Scripture.',
         },
         { kind: 'attribution', teacherId: 'macarthur', work: 'Published biblical teaching (themes)', note: 'Christ-centered response — paraphrase only.' },
       ],
@@ -188,7 +171,6 @@ export const UNDERSTANDING_ISLAM: CurriculumTopic = {
           kind: 'distinction',
           biblical: 'Romans 3:25–26 displays propitiation and justice; Galatians 1 guards the gospel.',
           interpretation: 'Do not treat all Muslims as violent or identical — honor-and-shame cultures value trust.',
-          disagreement: 'Polemic without love fails 1 Peter 3:15; friendship without gospel fails the Great Commission.',
         },
         { kind: 'attribution', teacherId: 'packer', work: 'Evangelism and the Sovereignty of God (themes)', note: 'Prayer and perseverance in witness — paraphrase only.' },
       ],

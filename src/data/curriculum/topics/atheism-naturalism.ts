@@ -1,6 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_HUME_DIALOGUES,
   SOURCE_FRAME_SUP,
   SOURCE_SPROUL_EVANG,
 } from '../evangelismSources'
@@ -98,8 +97,6 @@ export const ATHEISM_NATURALISM: CurriculumTopic = {
           biblical: 'Scripture assumes God’s reality and teaches creation’s witness alongside human suppression of truth.',
           interpretation:
             'Reformed evangelicals answer objections honestly while insisting that only the Spirit gives saving sight (2 Corinthians 4:4–6).',
-          disagreement:
-            'Atheists differ among themselves on morality and meaning. Do not treat one internet debater as the official spokesperson for all non-theists.',
         },
         {
           kind: 'attribution',
@@ -141,21 +138,10 @@ export const ATHEISM_NATURALISM: CurriculumTopic = {
             'Evil is not a throwaway objection. Christianity traces it to the fall (Genesis 3), affirms God’s wise purposes (Genesis 50:20), and centers hope in the cross (Acts 2:23; 4:28). Arguments may clear fog; they do not replace the gospel.',
         },
         {
-          kind: 'primary_source',
-          ...PRIMARY_HUME_DIALOGUES,
-          context: 'Enlightenment critique of natural religion and miracle testimony.',
-          significance:
-            'Shows why miracle claims became contested — use as historical background for fair dialogue, not as the final word.',
-          excerpt:
-            'Summary only: Hume argued uniform experience weighs against miracle reports — a challenge Christians answer with evidence and worldview, not mockery.',
-        },
-        {
           kind: 'distinction',
           biblical: 'Genesis 3 and Romans 5–8 teach real sin, death, and groaning creation awaiting redemption.',
           interpretation:
             'Reformed teachers hold that the problem of evil is answered most deeply at the cross, not by denying suffering.',
-          disagreement:
-            'Some evidentialists lean on historical proofs; some presuppositionalists stress worldview foundations. Represent both without overclaiming.',
         },
         {
           kind: 'attribution',
@@ -201,8 +187,6 @@ export const ATHEISM_NATURALISM: CurriculumTopic = {
           biblical: '1 Peter 3:15 and 2 Timothy 2:24–25 command gentleness, respect, and patience in correction.',
           interpretation:
             'Reformed witness speaks truth in love (Ephesians 4:15) and keeps the gospel central rather than winning debates.',
-          disagreement:
-            'Some Christians avoid philosophy entirely; others treat argument as sufficient. Both miss love and Spirit-dependence.',
         },
         {
           kind: 'attribution',

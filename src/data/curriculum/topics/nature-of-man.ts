@@ -4,7 +4,6 @@ import {
   passage,
   mc,
   open,
-  study,
   SOURCE_GRUDEM_ORG,
   SOURCE_SPROUL_SUP,
   SOURCE_MACARTHUR_SUP,
@@ -376,7 +375,7 @@ export const NATURE_OF_MAN: CurriculumTopic = {
           level: 'advanced',
           title: 'Go deeper: Exodus 20:11',
           body:
-            'Exodus 20:11 uses “made” (asah) of the six days; this is among the strongest textual supports for the six-day view. Verify lexical counts against a concordance when you study further.',
+            'Exodus 20:11 uses “made” (asah) of the six days; this is among the strongest textual supports for the six-day view.',
         },
         {
           kind: 'distinction',
@@ -385,7 +384,7 @@ export const NATURE_OF_MAN: CurriculumTopic = {
           interpretation:
             'The app teaches young-earth, six literal 24-hour days and the special creation of Adam and Eve as the seminary’s position.',
           disagreement:
-            'Day-age, gap, framework, and analogical views are held by some who affirm Scripture; the seminary rejects them. Theistic evolution conflicts with TMS on Adam. Naturalistic evolution denies God as Creator.',
+            'Christians who confess Scripture still differ on the days of creation — including day-age, framework, and young-earth readings — and on whether Adam is a historical first man. This curriculum teaches a historical Adam and a plain reading of Genesis.',
         },
         {
           kind: 'concept',
@@ -398,22 +397,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
       reflectionPrompts: [
         'Why does it matter whether Genesis 1 is read as history?',
         'How can you talk about origins with a friend who holds a different view without losing the gospel?',
-      ],
-      furtherStudy: [
-        study('Wayne Grudem', 'Systematic Theology', { locator: 'ch. 15 Creation', verified: true }),
-        study('R.C. Sproul', "Everyone's a Theologian", {
-          locator: 'ch. 16 Creatio ex Nihilo p. 87',
-          verified: true,
-        }),
-        study('Ligonier Ministries', 'Foundations', {
-          locator: 'message #16 Creation Ex Nihilo',
-          verified: true,
-        }),
-        study('John MacArthur & Richard Mayhue', 'Biblical Doctrine', {
-          locator: 'ch. 3',
-          verified: true,
-        }),
-        study('John MacArthur', 'The Battle for the Beginning', { verified: false }),
       ],
       status: 'published',
     },
@@ -496,8 +479,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Genesis states that God created mankind in His image and likeness, male and female, with a mandate over the earth; after the flood, murder is forbidden because man is made in God’s image.',
           interpretation:
             'This curriculum teaches a holistic Reformed view: the image involves knowledge, righteousness, holiness, relationship, and stewardly rule — marred by sin but not erased. Dignity is creaturely, not deity.',
-          disagreement:
-            'Christians debate whether the image is primarily structural, functional, or relational. Some traditions historically split “image” from “likeness.” Those alternatives are described, not taught as the app’s position.',
         },
         {
           kind: 'concept',
@@ -517,11 +498,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
       reflectionPrompts: [
         'How does believing everyone is an image-bearer change how you treat someone you find difficult?',
         'In what ways do you image God at work or at home?',
-      ],
-      furtherStudy: [
-        'Hoekema, Created in God’s Image (study themes; do not paste copyrighted chapters).',
-        'Westminster Shorter Catechism Q1 and Q10.',
-        'Spurgeon sermons on man’s creation (public domain; verify titles).',
       ],
     },
     {
@@ -594,8 +570,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Genesis presents an embodied creature living by God’s breath. Jesus distinguishes body and soul; Paul speaks of being away from the body and at home with the Lord; resurrection hope is bodily.',
           interpretation:
             'This curriculum teaches dichotomy: unified persons with material and immaterial aspects; conscious intermediate state for believers; final hope of resurrection — not soul sleep, materialism, or body-despising dualism.',
-          disagreement:
-            'Some Christians teach trichotomy or soul sleep; materialists deny the soul. Those views are noted and answered from Scripture, not caricatured.',
         },
         {
           kind: 'concept',
@@ -608,10 +582,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
       reflectionPrompts: [
         'How does the Christian hope of bodily resurrection differ from “going to heaven when you die” as most people picture it?',
         'How should believing the body is good shape the way you care for yours?',
-      ],
-      furtherStudy: [
-        'Grudem, Systematic Theology (composition of man — themes).',
-        'Cooper, Body, Soul, and Life Everlasting (secondary; dualism defense).',
       ],
       reviewFromLessonIds: ['nature-of-man-image'],
     },
@@ -670,8 +640,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Scripture speaks of body and soul/spirit, sometimes listing spirit, soul, and body, and calls for loving God with heart, soul, and mind.',
           interpretation:
             'This curriculum prefers dichotomy as the cleaner biblical pattern while insisting on the unity of the person and the full humanity of Christ. Trichotomy is described fairly; Apollinarian misuse is rejected.',
-          disagreement:
-            'Faithful teachers differ on dichotomy vs trichotomy. The dividing line of orthodoxy is the full incarnation and the goodness of embodied life under God.',
         },
         {
           kind: 'concept',
@@ -684,10 +652,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
       reflectionPrompts: [
         'Does your view of body and soul affect how you think about sanctification? How?',
         'Why might it matter that Jesus took a complete human nature?',
-      ],
-      furtherStudy: [
-        'Berkhof, Systematic Theology (constitution of man — themes).',
-        'Gregory of Nazianzus, Epistle 101 (public-domain translations).',
       ],
       reviewFromLessonIds: ['nature-of-man-image', 'nature-of-man-body-soul'],
     },
@@ -761,19 +725,12 @@ export const NATURE_OF_MAN: CurriculumTopic = {
             'Scripture commands humanity to fill and steward the earth, to glorify God in all things, and teaches that conscience and creation leave people accountable to God.',
           interpretation:
             'Purpose is God-centered: glory and enjoyment of God, stewardship, and moral responsibility. Conscience convicts; it does not justify.',
-          disagreement:
-            'Some treat dominion as exploitation or deny natural-law accountability. Libertarian accounts of free will differ from Reformed compatibilism; alternatives are described, not taught as the app’s position.',
         },
       ],
       questions: L4,
       reflectionPrompts: [
         'What would change in your week if you took “do all to the glory of God” seriously?',
         'Where have you treated work or creation as either an idol or as worthless?',
-      ],
-      furtherStudy: [
-        'Westminster Shorter Catechism Q1.',
-        'Sproul, The Holiness of God (themes).',
-        'MacArthur, The Battle for the Beginning (themes).',
       ],
       reviewFromLessonIds: ['nature-of-man-image', 'nature-of-man-body-soul'],
     },
@@ -847,7 +804,7 @@ export const NATURE_OF_MAN: CurriculumTopic = {
           interpretation:
             'This curriculum teaches original sin (imputed guilt and inherited corruption), total depravity as extensive corruption, and regenerating grace that enables faith — while affirming the image remains.',
           disagreement:
-            'Pelagian, semi-Pelagian, and Arminian accounts differ on ability and grace. Those views are described so learners can recognize them; the app teaches the Reformed order of salvation on this point.',
+            'Pelagius taught that people are born able to obey God without inner grace, a view the church condemned. Semi-Pelagian views give the human will the first step toward God. Arminians agree that grace is necessary but hold that God gives everyone an enabling grace that can be accepted or resisted.',
         },
         {
           kind: 'concept',
@@ -860,11 +817,6 @@ export const NATURE_OF_MAN: CurriculumTopic = {
       reflectionPrompts: [
         'Where do you still tend to minimize sin’s seriousness — or despair of God’s power to renew you?',
         'How does Romans 5’s “one Man” hope reshape how you speak about yourself and others?',
-      ],
-      furtherStudy: [
-        'Sproul, Chosen by God (themes on sin and grace).',
-        'Beeke and Smalley, Reformed Systematic Theology vol. 2 (themes).',
-        'Westminster Confession of Faith, chapter 6.',
       ],
       reviewFromLessonIds: [
         'nature-of-man-image',

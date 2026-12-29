@@ -318,8 +318,6 @@ export const DOCTRINE_OF_SCRIPTURE: CurriculumTopic = {
             '2 Timothy 3:16 states that all Scripture is breathed out by God and profitable for teaching, reproof, correction, and training; 2 Peter 1:21 says prophecy never had its origin in the will of man, but men spoke from God as they were carried along by the Holy Spirit.',
           interpretation:
             'Reformed theology describes this as concursive (or organic) inspiration: God so superintended the human authors \u2014 using their vocabulary, personality, research, and style \u2014 that the resulting text is wholly God\u2019s word and wholly the human author\u2019s word, without error in what it affirms.',
-          disagreement:
-            'Some older views pictured inspiration as dictation, with human authors functioning almost as stenographers, which struggles to explain the Bible\u2019s varied styles and personal touches. Other views (sometimes associated with liberal Protestant or neo-orthodox thought) treat Scripture as merely human testimony that "becomes" God\u2019s word in the moment a reader encounters God through it, rather than being God\u2019s word in its own right as written text. This curriculum teaches concursive inspiration as the historic evangelical and Reformed position, while naming these alternatives fairly rather than caricaturing them.',
         },
         {
           kind: 'concept',
@@ -410,7 +408,7 @@ export const DOCTRINE_OF_SCRIPTURE: CurriculumTopic = {
           interpretation:
             'Reformed theology teaches that the canon was recognized, not created, by the church: books carried divine authority because of their prophetic or apostolic origin and self-authenticating qualities (consistency with earlier revelation, transformative power, widespread reception by believing communities), and councils later affirmed publicly what God had already given.',
           disagreement:
-            'Some traditions (notably Roman Catholic teaching) hold that the church\u2019s authoritative decision effectively settles and in some sense establishes the canon, including additional Old Testament books (the Apocrypha) that Protestant Reformed theology does not receive as canonical Scripture. Some popular skeptical claims suggest the canon was politically imposed centuries later by a single council; historically, the core New Testament books were widely received and used as Scripture well before any formal conciliar list. This lesson teaches the Protestant "recognition, not creation" view while naming these other positions fairly.',
+            'Some traditions (notably Roman Catholic teaching) hold that the church\u2019s authoritative decision effectively settles and in some sense establishes the canon, including additional Old Testament books (the Apocrypha) that Protestant Reformed theology does not receive as canonical Scripture. This lesson teaches the Protestant "recognition, not creation" view while naming these other positions fairly.',
         },
         {
           kind: 'concept',
@@ -662,8 +660,6 @@ export const DOCTRINE_OF_SCRIPTURE: CurriculumTopic = {
             'Luke 24:27 records Jesus, "beginning with Moses and all the Prophets," interpreting "in all the Scriptures the things concerning himself"; Acts 17:11 commends the Bereans for examining the Scriptures daily to test Paul\u2019s teaching; Nehemiah 8:8 describes the Levites reading the Law clearly and giving the sense so the people understood.',
           interpretation:
             'Reformed hermeneutics reads each passage first in its own literary and historical context, according to its genre (narrative, law, poetry, prophecy, letter), and lets Scripture interpret Scripture \u2014 while also tracing how the whole Bible\u2019s unified redemptive storyline is fulfilled in Christ (a Christ-centered, grammatical-historical method).',
-          disagreement:
-            'Allegorical approaches, common at various points in church history, sometimes find hidden Christ-centered or spiritual meanings disconnected from a passage\u2019s plain, intended sense. Strict literalism at the other extreme can flatten poetic or apocalyptic genre into wooden, overly technical readings it was never meant to bear. This lesson teaches a Christ-centered, grammatical-historical method that honors both a text\u2019s original meaning and its place in Scripture\u2019s larger story, while noting that godly interpreters sometimes disagree about where redemptive-historical reading ends and eisegesis (reading meaning into a text) begins.',
         },
         {
           kind: 'attribution',

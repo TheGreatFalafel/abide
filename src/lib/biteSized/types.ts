@@ -1,4 +1,5 @@
 import type { PassageRef } from '../../data/books'
+import type { LessonReading } from '../../data/curriculum/lessonReadings'
 import type { LanguageTrackId } from '../../data/languages'
 import type { QuizQuestion } from '../../data/planQuizzes'
 
@@ -11,6 +12,10 @@ export type BiteStepKind =
   | 'application'
   | 'deeper'
   | 'review'
+  | 'reading'
+
+/** Visual treatment so lessons do not all render as the same card. */
+export type BitePresentation = 'plain' | 'scene' | 'callout'
 
 export type BiteMcExercise = {
   kind: 'mc'
@@ -103,6 +108,7 @@ export type BiteStep = {
   title: string
   /** Short learner-facing body (markdown-ish plain text) */
   body?: string
+  presentation?: BitePresentation
   /** Concept term callout */
   term?: string
   /** Scripture to load for this step */
@@ -126,17 +132,8 @@ export type BiteStep = {
   prompt?: string
   /** Review checklist */
   reviewItems?: string[]
-  /** Primary historical document panel */
-  primarySource?: {
-    authorOrBody: string
-    work: string
-    approxDate: string
-    context: string
-    excerpt?: string
-    significance: string
-    rightsNote: string
-    reference?: string
-  }
+  /** In-app source reading; its text loads separately */
+  primarySource?: LessonReading & { lessonId: string; index: number }
   /** Optional distinction panel labels (history vs theology) */
   distinctionLabels?: {
     biblical: string

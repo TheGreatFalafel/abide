@@ -67,18 +67,6 @@ function validateBlock(block: ContentBlock, path: string): string[] {
       if (!isNonEmptyString(block.note)) errors.push(`${path}: attribution note required`)
       if (!isNonEmptyString(block.work)) errors.push(`${path}: attribution work required`)
       break
-    case 'primary_source':
-      if (!isNonEmptyString(block.authorOrBody))
-        errors.push(`${path}: primary_source authorOrBody required`)
-      if (!isNonEmptyString(block.work)) errors.push(`${path}: primary_source work required`)
-      if (!isNonEmptyString(block.approxDate))
-        errors.push(`${path}: primary_source approxDate required`)
-      if (!isNonEmptyString(block.context)) errors.push(`${path}: primary_source context required`)
-      if (!isNonEmptyString(block.significance))
-        errors.push(`${path}: primary_source significance required`)
-      if (!isNonEmptyString(block.rightsNote))
-        errors.push(`${path}: primary_source rightsNote required`)
-      break
     default:
       errors.push(`${path}: unknown content block kind`)
   }

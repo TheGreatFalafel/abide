@@ -100,32 +100,12 @@ export type ContentAttribution = {
   work: string
 }
 
-/**
- * Primary historical document display — prefer verified public-domain excerpts.
- * If `excerpt` is omitted, show summary/significance only (no fabricated quotes).
- */
-export type ContentPrimarySource = {
-  kind: 'primary_source'
-  authorOrBody: string
-  work: string
-  approxDate: string
-  /** Historical setting for the document */
-  context: string
-  /** Verified public-domain excerpt only; omit when summarizing */
-  excerpt?: string
-  significance: string
-  rightsNote: string
-  /** Where a learner can find a reliable full text */
-  reference?: string
-}
-
 export type ContentBlock =
   | ContentTeaching
   | ContentConcept
   | ContentDistinction
   | ContentScriptureFocus
   | ContentAttribution
-  | ContentPrimarySource
 
 /**
  * Structured further-study entry (Update Pack schema).

@@ -414,8 +414,6 @@ export const DOCTRINE_OF_CHRIST: CurriculumTopic = {
             'John 1 calls the Word fully God and says the Word became flesh. Colossians 2:9 says the whole fullness of deity dwells bodily in Christ. Philippians 2:6–11 says He existed in the form of God yet took the form of a servant, becoming human.',
           interpretation:
             'Reformed Christology reads these texts together as teaching one person who possesses, without mixture or division, a complete divine nature and a complete human nature. Neither nature swallows the other; the properties proper to deity (eternity, omniscience, omnipotence) and the properties proper to humanity (a body, growth, hunger, death) both belong to the one person, Jesus Christ.',
-          disagreement:
-            'Several ancient movements got this wrong in different directions. Arianism denied that the Son was fully, eternally God, treating Him as a supreme created being. Docetism denied that Christ had a real physical body, treating His humanity as only an appearance. Nestorianism was accused of so dividing the two natures that it effectively produced two persons loosely joined. Eutychianism blended the two natures into a single new nature that was neither fully divine nor fully human. The historic church rejected all four as inadequate to the biblical data; this curriculum restates, in its own words, the "one person, two natures, without confusion and without division" pattern that the wider church settled on at the Council of Chalcedon in AD 451 as a faithful summary of Scripture’s teaching, not as Scripture’s equal.',
         },
         {
           kind: 'scripture_focus',
@@ -492,8 +490,6 @@ export const DOCTRINE_OF_CHRIST: CurriculumTopic = {
             'Luke presents the virgin conception as a specific historical event, explained in advance by an angel and later recalled by eyewitnesses. Galatians 4:4 says the Son was "born of a woman, born under the law," entering fully into the human condition and the obligations of the law.',
           interpretation:
             'Historic Christian orthodoxy, including Reformed theology, affirms the virgin conception as literal history, not a later legend added to dignify Jesus. It is theologically necessary in this framework: it marks the entrance of a truly new, sinless human life into a fallen human line, accomplishing redemption from within humanity rather than from outside it.',
-          disagreement:
-            'Some modern theological approaches treat the virgin birth narratives as devotional legend or later theological symbol rather than historical fact, often because they start by assuming such a miracle could not occur. This curriculum treats the Gospel accounts as reliable history and the miracle as consistent with a God who can and does act within creation, while acknowledging that this is a point where the historic church and modern skepticism genuinely diverge.',
         },
         {
           kind: 'teaching',
@@ -662,8 +658,6 @@ export const DOCTRINE_OF_CHRIST: CurriculumTopic = {
             'Luke 24 shows the risen Christ eating and inviting His disciples to touch Him; 1 Corinthians 15:20–23 calls Christ’s resurrection the "firstfruits" that guarantees the future bodily resurrection of believers.',
           interpretation:
             'Reformed theology insists the resurrection was bodily, not merely spiritual or symbolic, because the logic of 1 Corinthians 15 depends on it: if Christ’s own resurrection were not a real bodily event, it could not serve as the pattern and guarantee of believers’ own future bodily resurrection, and Paul says faith would then be in vain.',
-          disagreement:
-            'Some modern interpreters propose that the resurrection accounts describe a subjective experience, vision, or the ongoing influence of Jesus’ teaching rather than a literal bodily event. This curriculum holds, with the historic church, that the New Testament authors intend bodily, historical resurrection and that the argument of 1 Corinthians 15 only works on that reading, while recognizing that this is a point of real disagreement with more skeptical scholarship.',
         },
         {
           kind: 'scripture_focus',

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { loadReadingTexts } from '../../data/curriculum/lessonReadings'
 import type { LanguageTrackId } from '../../data/languages'
 import { fetchPassage, type PassageContent } from '../../lib/bibleApi'
 import {
@@ -26,6 +27,7 @@ import { useScrollOnChange } from '../../lib/useScrollOnChange'
 import type { UserState } from '../../lib/types'
 import { EsvAttribution } from '../EsvAttribution'
 import { BiteExercisePanel } from './BiteExercisePanel'
+import { SourceReading } from './SourceReading'
 import { StudyResourceList } from './StudyResourceList'
 
 type Props = {
@@ -54,6 +56,8 @@ function stepKindLabel(kind: BiteStep['kind']): string {
       return 'Deeper study'
     case 'review':
       return 'Review'
+    case 'reading':
+      return 'Read the source'
     default:
       return 'Step'
   }
@@ -213,6 +217,11 @@ export function BiteSizedLessonSession({
   }, [lesson, user.translationId, user.esvApiKey])
 
   useEffect(() => {
+    // Warm the readings chunk so the first reading step opens without a wait.
+    if (subject === 'curriculum') loadReadingTexts(lessonId).catch(() => undefined)
+  }, [subject, lessonId])
+
+  useEffect(() => {
     const cancel = loadPassages()
     return cancel
   }, [loadPassages, loadNonce])
@@ -345,7 +354,10 @@ export function BiteSizedLessonSession({
         </div>
       </header>
 
-      <div className="bite-step enter" key={step.id}>
+      <div
+        className={`bite-step enter bite-present-${step.presentation ?? 'plain'}`}
+        key={step.id}
+      >
         <p className="eyebrow">{stepKindLabel(step.kind)}</p>
         <h2>{step.title}</h2>
 
@@ -436,7 +448,6 @@ export function BiteSizedLessonSession({
 
         {(step.biblical || step.interpretation) && (
           <section className="curr-block distinction">
-            <h3>Text and teaching</h3>
             {step.biblical ? (
               <p>
                 <strong>
@@ -454,7 +465,7 @@ export function BiteSizedLessonSession({
               </p>
             ) : null}
             {step.disagreement ? (
-              <p className="muted">
+              <p>
                 <strong>
                   {step.distinctionLabels?.disagreement ?? 'Where Christians differ:'}
                 </strong>{' '}
@@ -464,37 +475,7 @@ export function BiteSizedLessonSession({
           </section>
         )}
 
-        {step.primarySource ? (
-          <section className="curr-block bite-primary-source" aria-label="Primary source">
-            <p className="eyebrow">Primary source</p>
-            <h3>{step.primarySource.work}</h3>
-            <p className="muted tiny">
-              {step.primarySource.authorOrBody}
-              {step.primarySource.approxDate ? ` · ${step.primarySource.approxDate}` : ''}
-            </p>
-            <p>{step.primarySource.context}</p>
-            {step.primarySource.excerpt ? (
-              <blockquote className="bite-source-excerpt">
-                <p>{step.primarySource.excerpt}</p>
-              </blockquote>
-            ) : (
-              <p className="muted">
-                Summary only — no fabricated quotation. See the reference below for a full text.
-              </p>
-            )}
-            <p>
-              <strong>Significance:</strong> {step.primarySource.significance}
-            </p>
-            {step.primarySource.reference ? (
-              <p className="muted tiny">
-                <strong>Find it:</strong> {step.primarySource.reference}
-              </p>
-            ) : null}
-            <p className="muted tiny">
-              <strong>Rights:</strong> {step.primarySource.rightsNote}
-            </p>
-          </section>
-        ) : null}
+        {step.primarySource ? <SourceReading source={step.primarySource} /> : null}
 
         {step.kind === 'practice' && step.exercise ? (
           <BiteExercisePanel

@@ -100,14 +100,12 @@ export const EASTERN_ORTHODOXY: CurriculumTopic = {
           biblical: '2 Timothy 3:16–17 commends Scripture; Acts 17:11 models testing teaching.',
           interpretation:
             'Orthodoxy is not classified like Mormonism or Jehovah’s Witnesses, but differs on authority and justification compared with Scripture’s gospel.',
-          disagreement:
-            'Many Orthodox are culturally Orthodox more than devout. Do not mock liturgy; ask what they trust for acceptance before God.',
         },
         { kind: 'attribution', teacherId: 'schaff', work: 'History of the Christian Church (themes)', note: 'Chronology of schism and councils — paraphrase only.' },
       ],
       questions: BEGINNER,
       reflectionPrompts: ['Thank God for shared Trinitarian faith; ask for humility before unfamiliar worship forms.'],
-      furtherStudy: ['Read the Nicene Creed and note christological affirmations shared across traditions.'],
+      furtherStudy: ['Read John 1:1–3 and note what it affirms about Christ.'],
     },
     {
       id: 'eo-beliefs-scripture',
@@ -138,13 +136,11 @@ export const EASTERN_ORTHODOXY: CurriculumTopic = {
           kind: 'distinction',
           biblical: 'Romans 5:18–19 and Exodus 20:4–5 anchor Protestant readings on sin and worship.',
           interpretation: 'The filioque dispute is real but not the center of the gospel; Trinity remains common ground.',
-          disagreement: 'Orthodox theology differs from Roman Catholic teaching on sin and grace — do not treat “Eastern” as “Catholic without the pope.”',
         },
         { kind: 'attribution', teacherId: 'needham', work: "2,000 Years of Christ's Power (themes)", note: 'Historical context for Byzantine theology — paraphrase only.' },
       ],
       questions: INTERMEDIATE,
       reflectionPrompts: ['Read Romans 3–5 with a friend and ask what gives assurance before God.'],
-      furtherStudy: ['Compare Romans 5:12 with Orthodox readings of *eph\' hō* in commentaries.'],
     },
     {
       id: 'eo-engage-deeper',
@@ -176,7 +172,6 @@ export const EASTERN_ORTHODOXY: CurriculumTopic = {
           kind: 'distinction',
           biblical: '1 John 5:13 invites assurance; Mark 7 warns traditions that void God’s Word.',
           interpretation: 'Forensic justification remains the evangelical gospel line alongside shared christology.',
-          disagreement: 'Palamite theology is contested even among Orthodox scholars — describe, do not oversimplify.',
         },
         { kind: 'attribution', teacherId: 'sproul', work: 'Published Ligonier teaching (themes)', note: 'Supplementary Protestant response — paraphrase only.' },
       ],

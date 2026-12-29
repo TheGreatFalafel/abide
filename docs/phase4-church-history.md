@@ -35,8 +35,8 @@ Theology topics remain untouched in content and completion IDs.
 ## Source & attribution model
 
 - Topic `sources[]` extended with historians (`schaff`, `needham`, `gonzalez`) — **paraphrase / organizational notes only**.
-- `ContentPrimarySource` blocks carry author/body, work, date, context, optional **verified public-domain** excerpt, significance, rights note, and access hint.
-- Helpers live in `src/data/curriculum/historySources.ts`.
+- Source readings live in `src/data/curriculum/lessonReadings.index.json` (metadata) and `lessonReadings.text.json` (excerpt plus an expandable continuation), keyed by lesson id. They replaced the earlier `primary_source` blocks.
+- Topic source helpers live in `src/data/curriculum/historySources.ts`.
 - No fabricated quotations. Copyrighted modern textbooks/sermons are never reproduced.
 
 ## Interactive exercises

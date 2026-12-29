@@ -96,8 +96,6 @@ export const MORMONISM: CurriculumTopic = {
           biblical: 'Jude 3 and Galatians 1:8–9 guard the apostolic message; Matthew 16:18 promises Christ builds his church.',
           interpretation:
             'The app teaches that Mormonism claims to be Christian but differs at central doctrines of God, Christ, and salvation — classification follows Part 11’s note.',
-          disagreement:
-            'LDS individuals vary in devotion and knowledge of official teaching. Describe what leaders teach in Gospel Topics and standard works.',
         },
         { kind: 'attribution', teacherId: 'grudem', work: 'Systematic Theology (themes)', note: 'Organizational cue: test every claim by Scripture’s doctrine of God and gospel — paraphrase only.' },
       ],
@@ -135,14 +133,12 @@ export const MORMONISM: CurriculumTopic = {
           biblical: 'Isaiah 44:6–8 and John 4:24 anchor monotheism and God’s spiritual nature; Ephesians 2:8–9 anchors grace.',
           interpretation:
             'Reformed evangelicals classify LDS teaching as a non-Christian religion at the Trinity and Christ, while treating persons with love.',
-          disagreement:
-            'LDS writers use Christian vocabulary. Always define terms (“God,” “Christ,” “grace,” “saved”) before debating.',
         },
         { kind: 'attribution', teacherId: 'sproul', work: 'Published Ligonier teaching (themes)', note: 'Supplementary cue: justification by faith alone is the dividing line — paraphrase only.' },
       ],
       questions: INTERMEDIATE,
       reflectionPrompts: ['How could you explain grace without sounding dismissive of a friend’s sincerity?'],
-      furtherStudy: ['Read Ephesians 2:8–9 and 2 Nephi 25:23 (summary in lesson); note the contrast.'],
+      furtherStudy: ['Read Ephesians 2:8–9 and note how it contrasts with the 2 Nephi 25:23 reading.'],
     },
     {
       id: 'mo-engage-evidence',
@@ -174,7 +170,6 @@ export const MORMONISM: CurriculumTopic = {
           kind: 'distinction',
           biblical: 'Deuteronomy 18:20–22 and Acts 17:11 teach testing prophets and teachings by God’s Word.',
           interpretation: 'Feelings are not a final authority; Scripture is (1 John 4:1).',
-          disagreement: 'LDS scholars dispute archaeological claims. You can note dispute without claiming you settled every historical question in one lesson.',
         },
         { kind: 'attribution', teacherId: 'macarthur', work: 'Published biblical teaching (themes)', note: 'Supplementary cue: proclaim Christ and grace clearly — paraphrase only.' },
       ],

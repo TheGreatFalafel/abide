@@ -1,6 +1,5 @@
 import type { CurriculumTopic } from '../types'
 import {
-  PRIMARY_HUME_DIALOGUES,
   SOURCE_FRAME_SUP,
   SOURCE_PACKER_ORG,
   SOURCE_SPROUL_EVANG,
@@ -94,8 +93,6 @@ export const WORLDVIEW_ATHEISM: CurriculumTopic = {
             'Scripture assumes God’s reality and diagnoses suppression of truth (Romans 1); it also commands truthful speech about neighbors.',
           interpretation:
             'Reformed evangelicals can say atheism is false while still describing atheists’ actual claims accurately and treating persons with dignity.',
-          disagreement:
-            'Some Christians caricature all atheists as secretly knowing better and merely loving sin. Some atheists caricature all believers as anti-science. Refuse both cartoons.',
         },
       ],
       interactiveExercises: [
@@ -182,25 +179,11 @@ export const WORLDVIEW_ATHEISM: CurriculumTopic = {
             'Interpretation: Paul proclaims the Creator who gives life and breath to all, in whom we live and move — a theistic frame for meaning and accountability.',
         },
         {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_HUME_DIALOGUES.authorOrBody,
-          work: PRIMARY_HUME_DIALOGUES.work,
-          approxDate: PRIMARY_HUME_DIALOGUES.approxDate,
-          context:
-            'Hume’s dialogues explore arguments about natural religion and the limits of inferring God’s nature from the world. Later atheists and skeptics often draw on related themes about evidence and design. Use PD text carefully; do not pretend Hume speaks for every modern atheist.',
-          significance:
-            'Shows a historically influential skeptical challenge to natural theology. Christians should understand the challenge before answering with Scripture and reason.',
-          rightsNote: PRIMARY_HUME_DIALOGUES.rightsNote,
-          reference: PRIMARY_HUME_DIALOGUES.reference,
-        },
-        {
           kind: 'distinction',
           biblical:
             'Acts 17 presents God as Creator and Judge who commands repentance; Genesis grounds human dignity in the image of God.',
           interpretation:
             'Reformed evangelicals argue that personal meaning and objective moral duty fit creation by a personal God — while acknowledging atheists may live with borrowed moral capital.',
-          disagreement:
-            'Secular moral realists try to ground ethics without God; error theorists deny objective morals. Represent the option your friend actually holds.',
         },
       ],
       questions: [
@@ -283,8 +266,6 @@ export const WORLDVIEW_ATHEISM: CurriculumTopic = {
             'Job and Romans acknowledge unexplained suffering under God’s sovereignty; the cross shows God entering suffering; Scripture condemns religious hypocrisy.',
           interpretation:
             'Reformed answers to evil include providence, fall, cross, and eschatological hope — offered with humility, not as a dismissive “shut up.”',
-          disagreement:
-            'Some atheists treat evil as decisive disproof of God; some theists offer callous answers. Represent the strongest form of the objection you can.',
         },
       ],
       interactiveExercises: [
@@ -363,8 +344,6 @@ export const WORLDVIEW_ATHEISM: CurriculumTopic = {
             'Acts 17 models proclamation to pagan philosophers with both critique of idols and invitation to repent in light of the resurrection.',
           interpretation:
             'Reformed evangelicals combine worldview challenge with gospel invitation, refusing both intimidation and syncretism.',
-          disagreement:
-            'Some apologists prioritize winning debates; some pietists refuse all arguments. Scripture shows Paul reasoning and proclaiming.',
         },
         {
           kind: 'attribution',

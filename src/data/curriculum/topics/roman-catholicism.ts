@@ -97,8 +97,6 @@ export const ROMAN_CATHOLICISM: CurriculumTopic = {
           biblical: 'Mark 7 warns against human traditions that nullify God’s Word; 2 Timothy 3 commends Scripture for teaching and correction.',
           interpretation:
             'The app teaches that Catholicism is not classified like Mormonism or Jehovah’s Witnesses, but differs on authority and the gospel as taught in Scripture.',
-          disagreement:
-            'Some Catholics trust Christ alone personally while their church’s official teaching on justification differs. Do not confuse individuals with Trent’s definitions.',
         },
         { kind: 'attribution', teacherId: 'sproul', work: 'Are We Together? / Faith Alone (themes)', note: 'Supplementary organizational cue on shared creeds vs justification — paraphrase only.' },
       ],
@@ -135,7 +133,6 @@ export const ROMAN_CATHOLICISM: CurriculumTopic = {
           kind: 'distinction',
           biblical: 'Romans 4:5 and Ephesians 2:8–9 emphasize faith and grace; Hebrews 10 completes the sacrifice.',
           interpretation: 'Reformed evangelicals hold *sola fide* as gospel, not a minor dispute.',
-          disagreement: 'Catholic authors appeal to James 2 and tradition. Read James in context of living faith, not as contradicting Paul’s forensic language.',
         },
         { kind: 'attribution', teacherId: 'grudem', work: 'Systematic Theology (themes)', note: 'Organizational cue: justification and imputation — paraphrase only.' },
       ],
@@ -173,7 +170,6 @@ export const ROMAN_CATHOLICISM: CurriculumTopic = {
           kind: 'distinction',
           biblical: '1 Timothy 2:5 and Hebrews 4:14–16 center access through Christ alone.',
           interpretation: 'Honor persons; disagree with official teaching where it contradicts the gospel.',
-          disagreement: 'The title *Theotokos* (Ephesus 431) protects Christ’s person, not Mary’s deity — explain fairly before critiquing popular devotions.',
         },
         { kind: 'attribution', teacherId: 'macarthur', work: 'Published biblical teaching (themes)', note: 'Supplementary cue: keep justification central — paraphrase only.' },
       ],

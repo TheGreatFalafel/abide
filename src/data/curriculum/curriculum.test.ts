@@ -26,6 +26,7 @@ import {
   validateCurriculumTopic,
   validatePassageRef,
 } from './index'
+import { readingsForLesson } from './lessonReadings'
 import { emptyCurriculumProgress, type CurriculumTopic } from './types'
 import { createInitialState } from '../../lib/types'
 import {
@@ -88,9 +89,7 @@ describe('curriculum catalog', () => {
     const early = topics.find((t) => t.id === 'early-church')!
     expect(early.domain).toBe('church-history')
     expect(early.era).toBe('early')
-    expect(early.lessons.some((l) => l.content.some((b) => b.kind === 'primary_source'))).toBe(
-      true,
-    )
+    expect(early.lessons.every((l) => readingsForLesson(l.id).length > 0)).toBe(true)
     expect(early.lessons.some((l) => (l.interactiveExercises?.length ?? 0) > 0)).toBe(true)
 
     const witness = listCurriculumTopicsByDomain('evangelism-apologetics')
@@ -149,9 +148,7 @@ describe('curriculum catalog', () => {
       'apologetics-exclusivity',
       'apologetics-difficult-objections',
     ])
-    expect(topic!.lessons.some((l) => l.content.some((b) => b.kind === 'primary_source'))).toBe(
-      true,
-    )
+    expect(topic!.lessons.every((l) => readingsForLesson(l.id).length > 0)).toBe(true)
     const convoLessons = topic!.lessons.filter((l) =>
       l.interactiveExercises?.some((ex) => ex.kind === 'conversation'),
     )

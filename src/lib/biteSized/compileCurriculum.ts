@@ -13,9 +13,10 @@ import {
   shuffleMcChoices,
 } from '../../data/curriculum/difficulty'
 import { assembleCurriculumQuestions } from '../../data/curriculum/quizBank'
+import { readingsForLesson, type LessonReading } from '../../data/curriculum/lessonReadings'
 import { formatFurtherStudyItem } from '../../data/curriculum/topics/_helpers'
 import type { PassageRef } from '../../data/books'
-import type { BiteExercise, BiteLesson, BiteStep } from './types'
+import type { BiteExercise, BiteLesson, BitePresentation, BiteStep } from './types'
 import { quizQuestionToMc } from './types'
 
 /** Cap practice length so spiral review cannot produce 25-question walls. */
@@ -37,15 +38,14 @@ function isEvangelism(topic: CurriculumTopic): boolean {
 }
 
 function blockTitle(block: ContentBlock, index: number): string {
-  if (block.kind === 'teaching') return block.title?.trim() || `Teaching ${index + 1}`
+  if (block.kind === 'teaching') return block.title?.trim() || 'Overview'
   if (block.kind === 'concept') return block.term
-  if (block.kind === 'distinction') return 'Facts, interpretation, and disagreement'
+  if (block.kind === 'distinction') return 'What the text says, and how it is taught'
   if (block.kind === 'scripture_focus') {
     const p = block.passage
     return `${p.bookName} ${p.chapter}${p.verseStart != null ? `:${p.verseStart}` : ''}`
   }
   if (block.kind === 'attribution') return 'Historical / theological note'
-  if (block.kind === 'primary_source') return block.work
   return `Step ${index + 1}`
 }
 
@@ -56,12 +56,69 @@ function blockLevel(
   return 'all'
 }
 
+function hashId(id: string): number {
+  let h = 2166136261
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return h >>> 0
+}
+
+function presentationFor(lessonId: string, index: number, kind: ContentBlock['kind']): BitePresentation {
+  if (kind === 'concept') return 'callout'
+  const n = (hashId(lessonId) + index) % 3
+  if (n === 0) return 'plain'
+  if (n === 1) return 'scene'
+  return 'callout'
+}
+
+function introBody(
+  lesson: CurriculumLesson,
+  history: boolean,
+  evangelism: boolean,
+): string {
+  const minutes = lesson.estimatedMinutes
+  const variant = hashId(lesson.id) % 3
+  if (history) {
+    const lines = [
+      `About ${minutes} minutes on one episode: what happened, why it mattered, and a source you can read for yourself.`,
+      `This lesson stays with one historical moment. Read the narrative, open a primary text, and ask why the church remembered it.`,
+      `A short walk through one chapter of church history — the setting, the people, and a document from the period.`,
+    ]
+    return lines[variant] ?? lines[0]!
+  }
+  if (evangelism) {
+    const lines = [
+      `About ${minutes} minutes on gospel clarity and wise witness. Scripture first, then practice that prefers love and truth.`,
+      `One focused conversation skill or gospel claim. Read the text, learn the point, and practice saying it plainly.`,
+      `A short lesson for witness: understand the claim, notice where it is often missed, and practice a clear reply.`,
+    ]
+    return lines[variant] ?? lines[0]!
+  }
+  const lines = [
+    `About ${minutes} minutes on one theological claim — taught briefly, grounded in Scripture, practiced, and applied.`,
+    `Stay with one doctrine. Read the passage, learn the terms, and see how the teaching follows from the text.`,
+    `A short study of one truth, with a voice from church history to read along the way.`,
+  ]
+  return lines[variant] ?? lines[0]!
+}
+
+function readingStep(reading: LessonReading, lessonId: string, index: number): BiteStep {
+  return {
+    id: `c-reading-${index}`,
+    kind: 'reading',
+    title: reading.work,
+    primarySource: { ...reading, lessonId, index },
+  }
+}
+
 function blockToSteps(
   block: ContentBlock,
   index: number,
   history: boolean,
-  evangelism: boolean,
   asGoDeeper: boolean,
+  lessonId: string,
 ): BiteStep[] {
   const id = `c-block-${index}`
   if (block.kind === 'teaching') {
@@ -82,6 +139,7 @@ function blockToSteps(
         kind: 'teach',
         title: blockTitle(block, index),
         body: block.body,
+        presentation: presentationFor(lessonId, index, block.kind),
       },
     ]
   }
@@ -104,6 +162,7 @@ function blockToSteps(
         title: block.term,
         term: block.term,
         body: block.explanation,
+        presentation: 'callout',
       },
     ]
   }
@@ -119,68 +178,29 @@ function blockToSteps(
     ]
   }
   if (block.kind === 'distinction') {
+    const disagreement = block.disagreement?.trim() || undefined
     return [
       {
         id,
-        kind: 'application',
-        title: history
-          ? 'History, Reformed reading, and careful disagreement'
-          : evangelism
-            ? 'Scripture, gospel clarity, and careful disagreement'
-            : 'Text, interpretation, and careful disagreement',
+        kind: 'teach',
+        title: disagreement
+          ? 'The teaching and where Christians differ'
+          : history
+            ? 'Making sense of this history'
+            : 'What this means',
         biblical: block.biblical,
         interpretation: block.interpretation,
-        disagreement: block.disagreement,
-        body: history
-          ? 'Hold these layers carefully: documented history (and biblical backdrop), how Reformed evangelicals typically read the episode, and where Christians or historians disagree.'
-          : evangelism
-            ? 'Hold these layers carefully: what Scripture says, how Reformed evangelicals explain the gospel, and where people or traditions differ — without strawmen.'
-            : 'Hold these layers carefully: what the text says, how Reformed theology reads it, and where Christians disagree.',
-        distinctionLabels: history
-          ? {
-              biblical: 'Documented history / biblical backdrop',
-              interpretation: 'Reformed evangelical reading',
-              disagreement: 'Where traditions or historians differ',
-            }
-          : evangelism
-            ? {
-                biblical: 'What Scripture states',
-                interpretation: 'Reformed evangelical gospel reading',
-                disagreement: 'Where people or traditions differ',
-              }
-            : undefined,
-      },
-    ]
-  }
-  if (block.kind === 'primary_source') {
-    return [
-      {
-        id,
-        kind: 'deeper',
-        title: block.work,
-        body: block.context,
-        primarySource: {
-          authorOrBody: block.authorOrBody,
-          work: block.work,
-          approxDate: block.approxDate,
-          context: block.context,
-          excerpt: block.excerpt,
-          significance: block.significance,
-          rightsNote: block.rightsNote,
-          reference: block.reference,
+        disagreement,
+        distinctionLabels: {
+          biblical: history ? 'The background:' : 'What Scripture says:',
+          interpretation: 'How we understand it:',
+          disagreement: 'Where Christians differ:',
         },
       },
     ]
   }
-  return [
-    {
-      id,
-      kind: 'deeper',
-      title: block.work,
-      body: block.note,
-      deeperItems: [`Source: ${block.work}`],
-    },
-  ]
+  // Attribution notes only point at outside books; in-app readings replace them.
+  return []
 }
 
 function practiceFromInteractive(lesson: CurriculumLesson): BiteStep[] {
@@ -202,7 +222,7 @@ function practiceFromInteractive(lesson: CurriculumLesson): BiteStep[] {
                 : `Practice ${i + 1}`,
     body:
       exercise.kind === 'order'
-        ? 'Arrange these in chronological order, then read why the sequence matters.'
+        ? 'Drag these into order, then read why the sequence matters.'
         : exercise.kind === 'conversation'
           ? 'Choose responses that are truthful, loving, and clear — not hostile or manipulative.'
           : 'Work the exercise carefully, then read the explanation.',
@@ -292,17 +312,14 @@ export function compileCurriculumBiteLesson(
   const history = isHistory(topic)
   const evangelism = isEvangelism(topic)
   const objectives = objectivesForDifficulty(lesson.objectives, difficulty)
+  const flow = hashId(lesson.id) % 3
   const steps: BiteStep[] = []
 
   steps.push({
     id: 'c-intro',
     kind: 'intro',
     title: lesson.title,
-    body: history
-      ? `In about ${lesson.estimatedMinutes} minutes you will study one focused episode in church history — what happened, why it mattered, how primary sources speak, and how Reformed evangelicals receive the story without erasing other Christian readings.`
-      : evangelism
-        ? `In about ${lesson.estimatedMinutes} minutes you will grow in gospel clarity and wise witness — Scripture first, accurate understanding of others, and practice that favors love and truth over winning arguments.`
-        : `In about ${lesson.estimatedMinutes} minutes you will work through one focused theological concept — taught briefly, grounded in Scripture, practiced, and applied.`,
+    body: introBody(lesson, history, evangelism),
     reviewItems: objectives,
   })
 
@@ -310,12 +327,7 @@ export function compileCurriculumBiteLesson(
     steps.push({
       id: 'c-primary-scripture',
       kind: 'scripture',
-      title: history ? 'Scripture backdrop' : 'Start with Scripture',
-      body: history
-        ? 'Church history begins under Scripture’s authority. Read this passage as the biblical backdrop for the historical lesson.'
-        : evangelism
-          ? 'Evangelism and apologetics begin with God’s Word. Read carefully before practicing how to speak.'
-          : 'Read the primary passage carefully before the teaching steps. Distinction between text and interpretation comes later.',
+      title: history ? 'Scripture backdrop' : flow === 0 ? 'Start with Scripture' : 'From Scripture',
       passage: lesson.primaryPassages[0],
     })
   }
@@ -324,7 +336,7 @@ export function compileCurriculumBiteLesson(
   lesson.content.forEach((block, i) => {
     const level = blockLevel(block)
     if (contentVisibleInline(level, difficulty)) {
-      steps.push(...blockToSteps(block, i, history, evangelism, false))
+      steps.push(...blockToSteps(block, i, history, false, lesson.id))
     } else if (contentIsGoDeeper(level, difficulty)) {
       if (block.kind === 'teaching') {
         goDeeperBodies.push(
@@ -333,9 +345,13 @@ export function compileCurriculumBiteLesson(
       } else if (block.kind === 'concept') {
         goDeeperBodies.push(`${block.term}: ${block.explanation}`)
       } else {
-        steps.push(...blockToSteps(block, i, history, evangelism, true))
+        steps.push(...blockToSteps(block, i, history, true, lesson.id))
       }
     }
+  })
+
+  readingsForLesson(lesson.id).forEach((reading, i) => {
+    steps.push(readingStep(reading, lesson.id, i))
   })
 
   if (goDeeperBodies.length) {
@@ -452,6 +468,8 @@ export function compileCurriculumBiteLesson(
     })
   })
 
+  const ordered = reorderLessonSteps(steps, flow)
+
   return {
     subject: 'curriculum',
     lessonId: lesson.id,
@@ -460,14 +478,42 @@ export function compileCurriculumBiteLesson(
     title: lesson.title,
     estimatedMinutes: lesson.estimatedMinutes,
     objectives,
-    steps,
+    steps: ordered,
     prefetchPassages: uniquePassages([
       // Step order first so the first Scripture card loads soonest.
-      ...steps.flatMap((s) => (s.passage ? [s.passage] : [])),
+      ...ordered.flatMap((s) => (s.passage ? [s.passage] : [])),
       ...lesson.primaryPassages,
       ...lesson.supportingPassages,
     ]),
   }
+}
+
+/**
+ * Keep intro first and review/practice structure intact, but vary whether
+ * Scripture, the first teaching, or a source reading opens the lesson.
+ */
+function reorderLessonSteps(steps: BiteStep[], flow: number): BiteStep[] {
+  if (flow === 0 || steps.length < 3) return steps
+  const intro = steps[0]
+  if (!intro || intro.kind !== 'intro') return steps
+  const rest = steps.slice(1)
+  const practiceAt = rest.findIndex((s) => s.kind === 'practice' || s.kind === 'application' || s.kind === 'review')
+  const head = practiceAt === -1 ? rest : rest.slice(0, practiceAt)
+  const tail = practiceAt === -1 ? [] : rest.slice(practiceAt)
+  if (flow === 1) {
+    const teachAt = head.findIndex((s) => s.kind === 'teach')
+    if (teachAt > 0) {
+      const [teach] = head.splice(teachAt, 1)
+      if (teach) head.unshift(teach)
+    }
+  } else if (flow === 2) {
+    const readAt = head.findIndex((s) => s.kind === 'reading')
+    if (readAt > 0) {
+      const [reading] = head.splice(readAt, 1)
+      if (reading) head.unshift(reading)
+    }
+  }
+  return [intro, ...head, ...tail]
 }
 
 /** scripture_focus blocks may cite a narrower range than primaryPassages; every step must be fetched. */

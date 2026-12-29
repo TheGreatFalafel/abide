@@ -282,8 +282,6 @@ export const DOCTRINE_OF_CHURCH: CurriculumTopic = {
             'Scripture describes the church with many pictures: a body with Christ as head (1 Cor 12; Eph 1:22–23), a holy people and royal priesthood (1 Pet 2:9–10), and a gathered community devoted to teaching, fellowship, the Table, and prayer (Acts 2:42–47).',
           interpretation:
             'Reformed theology distinguishes the visible church (the organized, gathered congregation of professing believers and their children, which includes some who are not truly regenerate) from the invisible church (the true elect people of God in every age, known fully only to Him). The church’s purpose flows from this: gathered worship, mutual edification, and witness to the world.',
-          disagreement:
-            'Christian traditions differ on how tightly to identify the visible institution with the true church—some (e.g., certain high-church traditions) stress institutional and sacramental continuity more strongly, while many low-church evangelical traditions stress the gathered, voluntary nature of local congregations. This curriculum teaches the Reformed visible/invisible framework while recognizing other traditions value institutional continuity differently.',
         },
         {
           kind: 'concept',
@@ -517,8 +515,6 @@ export const DOCTRINE_OF_CHURCH: CurriculumTopic = {
             'Scripture describes elements of corporate worship such as the public reading and preaching of Scripture, prayer, singing (Col 3:16), giving, and the ordinances (Acts 2:42; 1 Cor 14), while commanding that worship be done “decently and in order” (1 Cor 14:40).',
           interpretation:
             'Many Reformed churches historically hold the “regulative principle of worship”: corporate worship should include only what Scripture commands or clearly warrants. Other Reformed and evangelical churches hold a “normative principle”: worship may include what Scripture does not forbid, provided it is edifying and orderly.',
-          disagreement:
-            'This is a respected intramural debate within Reformed and broader Protestant worship practice—covering questions like musical instruments, exclusive psalm-singing versus hymns, and the use of liturgical forms. Abide teaches this as a matter of Christian freedom and conviction, not a test of orthodoxy.',
         },
         {
           kind: 'teaching',
@@ -538,8 +534,6 @@ export const DOCTRINE_OF_CHURCH: CurriculumTopic = {
             'Matthew 18:15–17 presents graduated steps for confronting sin, aiming at winning back a brother or sister; 1 Corinthians 5 commands removing an unrepentant, unrepentant sinner from fellowship for the church’s purity and his ultimate good; 2 Corinthians 2:5–8 celebrates restoring a repentant believer with reaffirmed love.',
           interpretation:
             'Reformed teaching treats faithful discipline as a mark of a healthy church, exercised humbly and always aiming at repentance, restoration, and the protection of the flock’s witness and purity—never at humiliation for its own sake.',
-          disagreement:
-            'Traditions differ on how formally discipline is structured and enforced—some use presbyterian church courts, others a congregational process, and some low-structure churches practice little formal discipline at all today. This lesson names that gap honestly without condemning individual believers caught in imperfect systems.',
         },
         {
           kind: 'attribution',

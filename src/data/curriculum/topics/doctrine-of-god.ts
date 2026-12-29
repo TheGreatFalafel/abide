@@ -390,8 +390,6 @@ export const DOCTRINE_OF_GOD: CurriculumTopic = {
             'Psalm 19:1 says the heavens declare God\u2019s glory; Romans 1:19\u201320 says God\u2019s eternal power and divine nature have been clearly perceived in what has been made, leaving people without excuse; Psalm 14:1 calls the one who says "there is no God" a "fool" \u2014 a moral-spiritual judgment, not merely an intellectual verdict.',
           interpretation:
             'Reformed theology teaches that God\u2019s existence is clearly evidenced in creation and conscience, such that unbelief is culpable suppression of available truth rather than an innocent lack of evidence; yet saving, intimate knowledge of God as Father requires special revelation (Scripture) and the Spirit\u2019s illuminating and regenerating work, not unaided human reasoning alone.',
-          disagreement:
-            'Classical and evidentialist apologetic traditions place significant weight on philosophical arguments (cosmological, teleological, moral) as a starting point for persuading unbelievers, treating these proofs as capable of establishing God\u2019s existence apart from prior faith commitments. Presuppositional Reformed approaches argue that all human reasoning already presupposes God\u2019s existence as its foundation, and that such arguments, while genuinely useful supporting evidence, cannot by themselves produce saving faith apart from the Spirit\u2019s work. This lesson values rational arguments as real and useful without treating them as sufficient for saving knowledge of God.',
         },
         {
           kind: 'attribution',
@@ -571,8 +569,6 @@ export const DOCTRINE_OF_GOD: CurriculumTopic = {
             'Deuteronomy 6:4 affirms God is one; Matthew 28:19 commands baptism in the one "name" of Father, Son, and Holy Spirit together; John 1:1 says the Word was with God and was God; Matthew 3:16\u201317 depicts the Father speaking from heaven, the Son being baptized, and the Spirit descending \u2014 three distinct persons present and active at the very same moment.',
           interpretation:
             'Historic Christian and Reformed doctrine affirms, from the full pattern of Scripture rather than any single isolated verse, that there is one God eternally existing in three co-equal, co-eternal persons \u2014 Father, Son, and Holy Spirit \u2014 each fully and equally God, yet really distinct from one another in relation (the Father begets, the Son is begotten, the Spirit proceeds), and inseparable in their work.',
-          disagreement:
-            'Modalism (sometimes called Sabellianism) teaches that Father, Son, and Spirit are merely three successive modes or masks of one person, denying real, simultaneous distinction \u2014 contradicted by texts like Matthew 3:16\u201317, where all three appear distinctly at once. Tritheism, by contrast, so separates the persons that it effectively teaches three gods, denying the unity stressed in Deuteronomy 6:4 and John 10:30 ("I and the Father are one"). Arian and similar views deny the Son\u2019s (and Spirit\u2019s) full, eternal deity, treating the Son as a created or lesser being; Scripture\u2019s attribution of divine titles, worship, and works to the Son (John 1:1; John 20:28) stands against this. This lesson teaches the historic Nicene consensus while naming these errors so students can recognize and avoid them.',
         },
         {
           kind: 'concept',
@@ -747,8 +743,6 @@ export const DOCTRINE_OF_GOD: CurriculumTopic = {
             'Genesis 1:1 and Hebrews 11:3 teach that God made the universe out of nothing by his word, not from pre-existing matter or his own being; Colossians 1:16\u201317 says all things were created through Christ and presently hold together in him; Acts 17:24\u201328 says God, who made the world, does not dwell in temples as though needing anything, yet "in him we live and move and have our being."',
           interpretation:
             'Reformed theology holds the Creator-creature distinction as foundational: God is utterly transcendent \u2014 distinct from, independent of, and not composed of the same substance as creation \u2014 while also being graciously immanent, intimately present and active in sustaining every moment of creaturely existence (the ongoing, immanent outworking of the providence studied in Lesson 4). God did not need creation to be complete in himself, yet freely chose to create and remains closely, personally involved with it.',
-          disagreement:
-            'Pantheism teaches that God and the universe are identical \u2014 God simply is the natural world \u2014 collapsing transcendence into immanence. Panentheism teaches that the world is part of God\u2019s being, or that God\u2019s experience or being grows through the world\u2019s history, partly collapsing the Creator-creature distinction. Deism teaches the opposite error: a transcendent God created the world but now stands uninvolved with it, denying meaningful immanence and providence. This lesson teaches the historic Christian view that upholds full transcendence (Genesis 1:1) and full, continual immanence (Acts 17:28; Colossians 1:17) together as complementary, not competing, truths.',
         },
         {
           kind: 'attribution',

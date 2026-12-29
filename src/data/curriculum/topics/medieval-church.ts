@@ -73,8 +73,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Scripture calls believers strangers and exiles who seek a better country (Hebrews 11) and finds refuge in God when nations rage (Psalm 46).',
           interpretation:
             'Augustine’s two cities is a theological reading of history under providence, not a call to abandon civic life. The church’s hope is not Rome’s permanence.',
-          disagreement:
-            'Later readers debate how closely church and empire should be tied; Abide teaches pilgrim hope without denying civil responsibility.',
         },
       ],
       questions: five('med1', [
@@ -118,7 +116,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'Where are you tempted to treat a nation or institution as ultimate security?',
         'How does pilgrim hope shape how you serve your city now?',
       ],
-      furtherStudy: ['Augustine, City of God (public-domain translations; sample books, do not paste copyrighted editions).'],
     },
     {
       id: 'med-monasticism',
@@ -143,8 +140,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Scripture calls for devotion, mutual teaching, and doing all in Christ’s name (Colossians 3), while warning against forbidding marriage and foods as if holiness were mere abstinence (1 Timothy 4).',
           interpretation:
             'Monastic discipline can serve Scripture meditation and charity, but holiness is not identical with withdrawal, and vows must not replace the gospel.',
-          disagreement:
-            'Traditions differ on monastic vows; Reformed churches generally do not require them while still valuing ordered devotion.',
         },
       ],
       questions: five('med2', [
@@ -188,7 +183,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'What ordered habits of prayer and work would help you now?',
         'Where might “spiritual” rules quietly replace grace in your life?',
       ],
-      furtherStudy: ['Benedict’s Rule (public-domain English translations).'],
       reviewFromLessonIds: ['med-augustine-rome'],
     },
     {
@@ -215,7 +209,7 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
           interpretation:
             'Reformed theology rejects a perpetual papal supremacy as necessary for the church’s being, while acknowledging Rome’s historic influence.',
           disagreement:
-            'Roman Catholic and Orthodox accounts of primacy and the filioque differ; Abide teaches TMS on the filioque and describes other views.',
+            'Roman Catholics hold that the pope has supreme authority over the whole church. Eastern Orthodox churches see the bishop of Rome historically as first among equals and reject the Western addition of “and the Son” to the creed. Most Protestants, including this curriculum, keep the filioque while rejecting papal supremacy.',
         },
       ],
       questions: five('med3', [
@@ -259,7 +253,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How do you pursue unity without ignoring real doctrinal disagreements?',
         'Where does Christlike shepherding challenge worldly models of power?',
       ],
-      furtherStudy: ['Schaff, History of the Christian Church (PD) on the schism — themes only.'],
       reviewFromLessonIds: ['med-augustine-rome', 'med-monasticism'],
     },
     {
@@ -285,8 +278,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'Believers renew their minds (Romans 12) and are warned not to be taken captive by empty philosophy not according to Christ (Colossians 2).',
           interpretation:
             'Reason is a gift under Scripture, not a rival authority. Scholastic clarity helps; speculation that overrides the text harms.',
-          disagreement:
-            'Christians differ on how far natural theology can go; TMS teaches Scripture as the only infallible rule.',
         },
       ],
       questions: five('med4', [
@@ -330,7 +321,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How can careful thinking serve love of God rather than pride?',
         'Where do you need Scripture to correct your assumptions?',
       ],
-      furtherStudy: ['Anselm, Proslogion (PD translations) — short excerpts only.'],
       reviewFromLessonIds: ['med-papacy-schism'],
     },
     {
@@ -356,8 +346,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
             'God’s word is a lamp (Psalm 119:105); Scripture equips for every good work (2 Timothy 3:16-17); Bereans examine the Scriptures (Acts 17).',
           interpretation:
             'Pre-Reformation calls for the Bible’s supremacy anticipate sola Scriptura, even when their systems were incomplete.',
-          disagreement:
-            'Historians debate continuity between Wycliffe/Hus and Luther; Abide notes preparation without forcing identical theology.',
         },
       ],
       questions: five('med5', [
@@ -401,7 +389,6 @@ export const MEDIEVAL_CHURCH: CurriculumTopic = {
         'How does access to Scripture in your language shape your discipleship?',
         'What reform might God want in your own habits, not only in “the church out there”?',
       ],
-      furtherStudy: ['Schaff (PD) on Wycliffe and Hus — narrative themes.'],
       reviewFromLessonIds: ['med-scholasticism'],
     },
   ],

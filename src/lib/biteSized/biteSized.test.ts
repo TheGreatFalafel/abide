@@ -8,6 +8,7 @@ beforeEach(() => {
   })
 })
 import { getCurriculumLesson, listCurriculumTopics } from '../../data/curriculum'
+import { lessonsWithReadings, loadReadingTexts } from '../../data/curriculum/lessonReadings'
 import { getLanguageLesson } from '../../data/languages'
 import { createInitialState } from '../types'
 import {
@@ -65,6 +66,47 @@ describe('bite-sized compilers', () => {
     expect(practice.every((s) => s.exercise?.kind === 'mc' || s.exercise?.kind === 'true_false')).toBe(
       true,
     )
+    expect(bite.steps.some((s) => s.kind === 'reading' && Boolean(s.primarySource))).toBe(
+      true,
+    )
+    expect(bite.steps.some((s) => s.disagreement)).toBe(false)
+  })
+
+  it('keeps disagreement notes only for substantial Christian differences', () => {
+    const election = getCurriculumLesson('salvation-election-calling')
+    const gospel = getCurriculumLesson('gospel-god-creation-fall')
+    expect(election && gospel).toBeTruthy()
+    const electionBite = compileCurriculumBiteLesson(election!.topic, election!.lesson)
+    const gospelBite = compileCurriculumBiteLesson(gospel!.topic, gospel!.lesson)
+    expect(electionBite.steps.some((s) => Boolean(s.disagreement))).toBe(true)
+    expect(gospelBite.steps.some((s) => Boolean(s.disagreement))).toBe(false)
+  })
+
+  it('gives every curriculum lesson at least one reading with in-app text', async () => {
+    const ids: string[] = []
+    for (const topic of listCurriculumTopics()) {
+      for (const lesson of topic.lessons) {
+        ids.push(lesson.id)
+        const bite = compileCurriculumBiteLesson(topic, lesson)
+        const readings = bite.steps.filter((s) => s.kind === 'reading')
+        const texts = await loadReadingTexts(lesson.id)
+        expect(readings.length, lesson.id).toBeGreaterThan(0)
+        expect(texts.length, lesson.id).toBe(readings.length)
+        for (const t of texts) expect(t.excerpt.length, lesson.id).toBeGreaterThan(150)
+      }
+    }
+    expect(lessonsWithReadings().sort()).toEqual(ids.sort())
+  })
+
+  it('varies opening steps across lessons', () => {
+    const openings = new Set<string>()
+    for (const topic of listCurriculumTopics()) {
+      for (const lesson of topic.lessons) {
+        const bite = compileCurriculumBiteLesson(topic, lesson)
+        openings.add(bite.steps[1]?.kind ?? '')
+      }
+    }
+    expect(openings.size).toBeGreaterThan(1)
   })
 
   it('compiles greek-alphabet with capped alphabet rounds', () => {
@@ -109,7 +151,7 @@ describe('bite-sized compilers', () => {
     expect(found!.topic.domain).toBe('church-history')
     const bite = compileCurriculumBiteLesson(found!.topic, found!.lesson)
     expect(bite.domain).toBe('church-history')
-    expect(bite.steps.some((s) => s.primarySource?.work.includes('Nicene'))).toBe(true)
+    expect(bite.steps.some((s) => s.primarySource?.work.includes('Nicaea'))).toBe(true)
     expect(bite.steps.some((s) => s.exercise?.kind === 'order')).toBe(true)
     expect(bite.steps.some((s) => s.distinctionLabels?.biblical)).toBe(true)
     const practice = bite.steps.filter((s) => s.kind === 'practice')
@@ -132,7 +174,7 @@ describe('bite-sized compilers', () => {
     }
   })
 
-  it('compiles Understanding Islam conversations and Quran source stubs', () => {
+  it('compiles Understanding Islam conversations and Quran readings', () => {
     const engage = getCurriculumLesson('is-engage-objections')
     expect(engage).toBeTruthy()
     const bite = compileCurriculumBiteLesson(engage!.topic, engage!.lesson)

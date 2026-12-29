@@ -1,10 +1,6 @@
 import type { CurriculumTopic } from '../types'
 import type { QuizQuestion } from '../../planQuizzes'
 import {
-  PRIMARY_1_CLEMENT,
-  PRIMARY_APOSTLES_CREED,
-  PRIMARY_ATHANASIUS_INCARNATION,
-  PRIMARY_NICENE_CREED,
   SOURCE_GONZALEZ_SUP,
   SOURCE_NEEDHAM_SUP,
   SOURCE_SCHAFF_ORG,
@@ -484,8 +480,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Acts narrates Pentecost, persecution scattering witness, and the gospel advancing to the nations under Christ\'s commission; Galatians 4:4–5 anchors the mission in God\'s timing.',
           interpretation:
             'Reformed evangelicals read Acts as trustworthy history and theology: Christ builds His church by Word and Spirit. Later polity developments are measured by apostolic Scripture.',
-          disagreement:
-            'Roman Catholic and Eastern Orthodox traditions emphasize episcopal succession and sacred tradition alongside Scripture. Some critical scholars treat Acts as idealized; this curriculum affirms Luke\'s reliability while noting historical debate on details.',
         },
         {
           kind: 'teaching',
@@ -522,7 +516,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
       ],
       furtherStudy: [
         'Read Acts 1–2 and Acts 15 in one sitting and note Luke\'s themes.',
-        'Skim Schaff or Gonzalez vol. 1 introduction to the apostolic age (public-domain editions).',
       ],
     },
     {
@@ -573,8 +566,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Matthew 5:10–12, John 15:18–21, and Revelation 2:10 promise opposition and call for endurance; Acts 8:1–4 links scattering with wider preaching.',
           interpretation:
             'Reformed reading expects hostility where Christ is Lord, but not every political difficulty equals persecution for righteousness.',
-          disagreement:
-            'Some traditions emphasize martyr cults and relics heavily; secular historians stress social networks in expansion. Both can inform, but neither replaces theological confession of the Spirit\'s work.',
         },
         {
           kind: 'attribution',
@@ -610,10 +601,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
       reflectionPrompts: [
         'Ask God for courage to confess Christ where it costs reputation — and wisdom not to label every conflict as martyrdom.',
       ],
-      furtherStudy: [
-        'Read Tacitus, *Annals* 15.44 (Nero) and Pliny, *Epistle* 10.96 in a public-domain translation.',
-        'Read the *Martyrdom of Polycarp* (short) for early church response to execution.',
-      ],
       reviewFromLessonIds: ['early-apostolic-setting'],
     },
     {
@@ -646,18 +633,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'The Apostolic Fathers (c. AD 95–150) include Clement of Rome (1 Clement, c. 96), Ignatius of Antioch (seven letters, c. 110), Polycarp, the Didache, Barnabas, Hermas, and Diognetus. They illuminate worship, conflict, and Christology after the New Testament — but are not inspired.',
         },
         {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_1_CLEMENT.authorOrBody,
-          work: PRIMARY_1_CLEMENT.work,
-          approxDate: PRIMARY_1_CLEMENT.approxDate,
-          context:
-            'Written from Rome to Corinth amid leadership strife, 1 Clement urges repentance, humility, and orderly love from Old Testament examples.',
-          significance:
-            'Early evidence of Roman–Corinthian relations and pastoral use of Scripture in conflict. Reformed readers learn from its moral earnestness while keeping the New Testament normative.',
-          rightsNote: PRIMARY_1_CLEMENT.rightsNote,
-          reference: PRIMARY_1_CLEMENT.reference,
-        },
-        {
           kind: 'concept',
           term: 'Apostolic Fathers',
           explanation:
@@ -669,8 +644,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Jude 3 and 2 Timothy 1:13–14 call the church to guard the delivered faith; Hebrews 13:7 honors past leaders.',
           interpretation:
             'Reformed evangelicals read these fathers gratefully and critically — subordinate to Scripture, attentive where practice develops beyond the New Testament pattern.',
-          disagreement:
-            'Catholic and Orthodox accounts weigh tradition more heavily; some Protestants ignore fathers entirely. This curriculum avoids both extremes.',
         },
         {
           kind: 'attribution',
@@ -698,10 +671,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
       questions: CH3_QUESTIONS,
       reflectionPrompts: [
         'Ask God for humility to learn from earlier Christians and discernment to test every tradition by Scripture.',
-      ],
-      furtherStudy: [
-        'Read 1 Clement 1–3 in a public-domain ANF edition.',
-        'Skim Ignatius\'s letter to the Smyrneans on Christ\'s flesh (anti-docetic theme).',
       ],
       reviewFromLessonIds: ['early-apostolic-setting', 'early-persecution-expansion'],
     },
@@ -738,20 +707,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             '"Creed" comes from Latin *credo* ("I believe"). As the church catechized converts and answered Gnosticism (denying the good Creator and true humanity of Christ) and Marcion (rejecting the Old Testament and editing Gospels), leaders summarized the Rule of Faith — Father, Son, Spirit, creation, incarnation, resurrection, church, and coming judgment.',
         },
         {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_APOSTLES_CREED.authorOrBody,
-          work: PRIMARY_APOSTLES_CREED.work,
-          approxDate: PRIMARY_APOSTLES_CREED.approxDate,
-          context:
-            'Western baptismal confession growing from the Old Roman Creed; the title "Apostles\'" marks apostolic content, not authorship by the Twelve in the final form.',
-          excerpt:
-            'I believe in God the Father Almighty, Maker of heaven and earth: And in Jesus Christ his only Son our Lord… I believe in the Holy Ghost; the holy catholic Church; the communion of saints; the forgiveness of sins; the resurrection of the body; and the life everlasting.',
-          significance:
-            'Shared summary across many churches; Reformed bodies often retain it as ministerial, under Scripture\'s final authority.',
-          rightsNote: PRIMARY_APOSTLES_CREED.rightsNote,
-          reference: PRIMARY_APOSTLES_CREED.reference,
-        },
-        {
           kind: 'scripture_focus',
           passage: passage('1corinthians', '1 Corinthians', 15, 3, 4),
           note:
@@ -763,8 +718,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'The New Testament contains hymnic and confessional material (Phil 2:5–11; 1 Tim 3:16) and commands to guard sound teaching.',
           interpretation:
             'Reformed evangelicalism welcomes creeds as ministerial summaries faithful to Scripture — not magisterial beside the Word.',
-          disagreement:
-            'Some free-church groups avoid all creeds; some catholic traditions treat creed and magisterium as co-authoritative. This curriculum holds creeds accountable to Scripture.',
         },
         {
           kind: 'attribution',
@@ -789,7 +742,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
       ],
       furtherStudy: [
         'Compare 1 Corinthians 15:1–8 with the Apostles\' Creed — what overlaps?',
-        'Read Irenaeus, *Against Heresies* I.10 (Rule of Faith) in ANF.',
       ],
       reviewFromLessonIds: ['early-apostolic-fathers'],
     },
@@ -825,32 +777,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'Arius (c. 318, Alexandria) taught the Son as greatest creature — not eternal God. If the Savior is created, He cannot save. Alexander and Athanasius opposed him. Constantine convened Nicaea (325); bishops confessed the Son begotten, not made, homoousios with the Father. Debate continued for decades (*Athanasius contra mundum*). The Cappadocians (Basil, Gregory of Nazianzus, Gregory of Nyssa) clarified one ousia, three hypostases. Constantinople (381) reaffirmed and expanded Spirit confession — the creed commonly recited reflects this later form.',
         },
         {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_NICENE_CREED.authorOrBody,
-          work: PRIMARY_NICENE_CREED.work,
-          approxDate: PRIMARY_NICENE_CREED.approxDate,
-          context:
-            'Liturgical form reflects Nicene faith reaffirmed and expanded in the later fourth century.',
-          excerpt:
-            'We believe in one God, the Father Almighty… And in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all worlds; God of God, Light of Light, very God of very God; begotten, not made, being of one substance with the Father…',
-          significance:
-            'Guards the gospel: only if the Son is true God does incarnation and cross reconcile us to God. Reformed churches receive Nicene Christology while Scripture remains final authority.',
-          rightsNote: PRIMARY_NICENE_CREED.rightsNote,
-          reference: PRIMARY_NICENE_CREED.reference,
-        },
-        {
-          kind: 'primary_source',
-          authorOrBody: PRIMARY_ATHANASIUS_INCARNATION.authorOrBody,
-          work: PRIMARY_ATHANASIUS_INCARNATION.work,
-          approxDate: PRIMARY_ATHANASIUS_INCARNATION.approxDate,
-          context:
-            'Athanasius defends Nicene faith and explains why the Word became flesh for salvation.',
-          significance:
-            'Christology is soteriology: who Christ is determines whether He can save. Use public-domain NPNF editions for exact wording.',
-          rightsNote: PRIMARY_ATHANASIUS_INCARNATION.rightsNote,
-          reference: PRIMARY_ATHANASIUS_INCARNATION.reference,
-        },
-        {
           kind: 'concept',
           term: 'Homoousios',
           explanation:
@@ -862,8 +788,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
             'John 1:1–3 and Colossians 1:15–17 present the Son as eternal agent of creation and fully divine; Hebrews 1 contrasts Son with angels.',
           interpretation:
             'Reformed evangelicals affirm Nicene language as faithful conceptual summary of biblical teaching, not a replacement for Scripture.',
-          disagreement:
-            'Arians and modern subordinationist groups deny full deity. Legends that Constantine invented Christ\'s divinity ignore pre-Nicene worship of Jesus and the biblical text itself.',
         },
         {
           kind: 'attribution',
@@ -905,7 +829,6 @@ export const EARLY_CHURCH: CurriculumTopic = {
       ],
       furtherStudy: [
         'Read John 1:1–18 and list claims about the Word\'s deity and incarnation.',
-        'Skim Athanasius, *On the Incarnation* §§1–9 in NPNF (public domain).',
       ],
       reviewFromLessonIds: ['early-creeds', 'early-apostolic-fathers'],
     },

@@ -144,7 +144,7 @@ export const DOCTRINE_OF_LAST_THINGS: CurriculumTopic = {
           interpretation:
             'The seminary teaches that the souls of the redeemed are with Christ in the intermediate heaven, that the souls of the unsaved are under punishment in the intermediate hell until the second resurrection, and that the first resurrection of believers begins at the rapture (Luke 16:19-26; 2 Corinthians 5:8; 1 Thessalonians 4:13-17; Revelation 20:4-6, 13-15). This curriculum rejects soul sleep, purgatory, reincarnation, and annihilation of the intermediate person.',
           disagreement:
-            'Some Christians teach soul sleep; Roman Catholicism teaches purgatory. Those views are described and answered from Scripture.',
+            'Roman Catholic teaching holds that many believers pass through purgatory, a time of purification after death, before entering heaven. Some groups, including Seventh-day Adventists, teach soul sleep: the dead are unconscious until the resurrection. This lesson teaches that believers go consciously into Christ’s presence at death.',
         },
       ],
       questions: L1,
@@ -204,7 +204,7 @@ export const DOCTRINE_OF_LAST_THINGS: CurriculumTopic = {
           interpretation:
             'This curriculum teaches a pretribulational rapture distinct from the Second Coming to earth, with imminence and deliverance from wrath for the church.',
           disagreement:
-            'Posttrib, midtrib, pre-wrath, and single-return schemes are described fairly as other evangelical views.',
+            'Posttribulationists hold that the church goes through the tribulation and is caught up as Christ returns. Midtribulationists place the rapture halfway through the seven years, and the pre-wrath view places it late in that period, just before God’s wrath. Many other Christians see the rapture and the second coming as one event.',
         },
       ],
       questions: L2,
@@ -264,7 +264,7 @@ export const DOCTRINE_OF_LAST_THINGS: CurriculumTopic = {
           interpretation:
             'The app teaches a future seven-year Tribulation as Daniel’s seventieth week, centered on Israel, after the church’s rapture.',
           disagreement:
-            'Preterist, historicist, and idealist readings are named so learners can recognize them.',
+            'Preterists read much of Matthew 24 and Revelation as fulfilled in the first century, especially the fall of Jerusalem in AD 70. Historicists trace these prophecies across church history. Idealists read them as timeless pictures of the struggle between Christ and evil.',
         },
       ],
       questions: L3,
@@ -324,7 +324,7 @@ export const DOCTRINE_OF_LAST_THINGS: CurriculumTopic = {
           interpretation:
             'The app teaches a literal future Millennium after Christ’s return, with a future for national Israel distinct from the church.',
           disagreement:
-            'Amillennial and postmillennial Christians read Revelation 20 differently; those views are described fairly.',
+            'Amillennialists read the thousand years of Revelation 20 as a symbol of Christ’s present reign between his first and second comings. Postmillennialists expect the gospel to bring a long era of righteousness on earth before Christ returns.',
         },
       ],
       questions: L4,
@@ -384,7 +384,7 @@ export const DOCTRINE_OF_LAST_THINGS: CurriculumTopic = {
           interpretation:
             'The app teaches the bema for believers, the Great White Throne for unbelievers, eternal conscious punishment, and the new heaven and earth as the final hope.',
           disagreement:
-            'Annihilationism and universalism are described and rejected from the texts above.',
+            'Some evangelicals hold annihilationism, the view that the lost are finally destroyed and cease to exist. Universalists hold that everyone will ultimately be saved. The historic majority view, taught here, is eternal conscious punishment.',
         },
       ],
       questions: L5,

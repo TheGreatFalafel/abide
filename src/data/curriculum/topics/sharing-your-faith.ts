@@ -74,8 +74,6 @@ export const SHARING_YOUR_FAITH: CurriculumTopic = {
             'Matthew 28 and Romans 10 assign the church a speaking mission; 2 Corinthians 5 describes reconciliation entrusted to ambassadors.',
           interpretation:
             'Reformed evangelicals insist God sovereignly saves while still commanding means: prayer, Word, and witness. Technique never replaces truth or love.',
-          disagreement:
-            'Some emphasize only lifestyle without words; others treat conversion as a closable sales process. Represent both errors fairly; Scripture requires both holy lives and clear gospel speech.',
         },
         {
           kind: 'attribution',
@@ -156,8 +154,6 @@ export const SHARING_YOUR_FAITH: CurriculumTopic = {
             'Peter calls for a ready defense of hope with gentleness; Acts shows Paul recounting his conversion while centering Christ’s mission.',
           interpretation:
             'Reformed witness keeps the gospel objective (Christ for us) while gladly sharing subjective experience (Christ in us).',
-          disagreement:
-            'Some reduce evangelism to autobiography; others refuse any personal story. Both miss the biblical pattern of Word and witness.',
         },
       ],
       interactiveExercises: [
@@ -239,8 +235,6 @@ export const SHARING_YOUR_FAITH: CurriculumTopic = {
             'Scripture commands readiness to speak and readiness to listen; speech should be gracious and seasoned.',
           interpretation:
             'Reformed evangelicals reject both cowardly silence and hostile debater culture. The goal is the person’s good under God, not a highlight-reel victory.',
-          disagreement:
-            'Online culture often rewards dunking. Some Christians baptize that tone as “boldness.” Scripture’s boldness includes clarity and love.',
         },
       ],
       interactiveExercises: [
@@ -382,8 +376,6 @@ export const SHARING_YOUR_FAITH: CurriculumTopic = {
             '1 Corinthians 3 assigns growth to God; 2 Timothy commands gentle correction; Colossians urges gracious speech.',
           interpretation:
             'Reformed evangelicals reject both high-pressure closings and indifferent silence. Follow-up is stewardship under God’s sovereignty.',
-          disagreement:
-            'Some methods treat every chat as a sales funnel. Some Christians never follow up at all. Scripture models persistence without coercion.',
         },
       ],
       interactiveExercises: [
